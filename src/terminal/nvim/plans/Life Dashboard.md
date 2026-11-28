@@ -32,3 +32,10 @@
   - [ ] Desktop dictation: Hyprland push-to-talk key → record → whisper.cpp or faster-whisper on GPU → type into focused window
   - [ ] Phone voice notes: record in the dashboard PWA → server queues audio → desktop transcribes when on (or a paid transcription API)
   - [ ] Pipe transcripts into the AI layer ("add dentist friday 3pm" → task)
+- [ ] Novel ranking and tracking
+  - [ ] Track each novel: status (reading / finished / dropped / plan to read), current chapter, last read date, source site link
+  - [ ] Rank novels: personal score plus a tier list view I can reorder
+  - [ ] Notes per novel as Markdown pages, same as other deep-dive notes
+  - [ ] Track the sites I read on: per-site list of novels and a link to resume where I left off
+  - [ ] Optional metadata lookup (cover, author, synopsis) via Open Library / Google Books APIs
+  - [ ] Later: download novels for offline reading (EPUB), only from sources that allow it
