@@ -48,6 +48,11 @@ local function lint_buffer(event)
     return
   end
 
+  if filetype == "lua" then
+    lint.try_lint(nil, { cwd = vim.fs.root(buffer_directory, ".luacheckrc") })
+    return
+  end
+
   if not oxlint_filetypes[filetype] then
     lint.try_lint()
     return
