@@ -11,6 +11,15 @@ description: 'Use before creative implementation with real design space: feature
 - Skip when the user just wants to *try something out* — a throwaway probe, a `tmp/` experiment, a "let me see if this works" spike with no intent to ship. 
 - A specific request or existing example doesn't necessarily mean the approach is settled. When unsure, briefly raise the approach with Oscar before making changes.
 
+## Chat output
+
+Follow the Communication rules in the global instructions; this skill does not relax them. The visual plan holds the depth; chat stays short.
+
+- A grilling turn is at most 3 lines of context, then one question.
+- Approaches are 2–4 ranked options, one line of trade-off each, recommendation first when Oscar asks for one.
+- After writing the plan: served URL, at most 5 key decisions, and the next action.
+- The context explanation below belongs in the plan artifact. In chat, give only what the current question needs.
+
 ## Explain the context before designing
 
 - Assume Oscar has no prior knowledge of this repository, domain, or earlier discussion. Define the concepts and vocabulary needed for this decision without turning the explanation into a general tutorial.

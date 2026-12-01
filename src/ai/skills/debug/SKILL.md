@@ -9,6 +9,13 @@ Turn debugging work into a reproducible Marimo investigation instead of a sequen
 
 Use it when the investigation needs live-system queries, data comparisons, repeated probes, or a local script. Skip it for obvious one-line fixes, build errors with a known cause, and mechanical lint/type failures.
 
+## Chat output
+
+Follow the Communication rules in the global instructions; this skill does not relax them. The notebook holds the evidence; chat stays short.
+
+- While investigating, report each probe as one line: what it showed and the next probe.
+- The final report is at most 5 lines: root cause in one sentence, the fix, the verification run, the notebook URL and path, and any live check that could not run.
+
 ## Artifact ownership
 
 - Put every notebook in `~/anvil/notebooks` unless given an explicit override

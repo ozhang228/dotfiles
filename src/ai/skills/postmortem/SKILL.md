@@ -7,6 +7,10 @@ description: Use when Oscar says a debugging investigation is done, or invokes /
 
 Takes a finished `debug` notebook and produces audited reusable utilities, a dated markdown summary, and an explicit notebook retention decision. `debug` optimizes for reaching the root cause fast and does none of this itself. Invoke this only once Oscar confirms the investigation is actually over, never automatically at the end of a `debug` session.
 
+## Chat output
+
+Follow the Communication rules in the global instructions; this skill does not relax them. The final report in the Workflow is at most 5 lines, one per item; the postmortem file holds the detail.
+
 ## Input
 
 The notebook path from the relevant `debug` session. Ask if ambiguous — search `~/anvil/notebooks` for the most recently modified file matching the discussed system/symptom.

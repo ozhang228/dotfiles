@@ -9,6 +9,14 @@ You own the review: explain the PR to the user in reading order, not just a bug 
 
 When explaining a function in a reading tour or recap, show a concise signature with named inputs and output first, then one sentence describing what the function does and any relevant side effects. Reflect the actual code; do not invent types or signatures. Keep findings centered on the specific behavior and change requested.
 
+## Chat output
+
+Follow the Communication rules in the global instructions; this skill does not relax them. The recap and review files hold the depth; chat stays short.
+
+- After a review: served URL and recap path, a count per section, the top 3 findings at one line each, and the next action.
+- During Phase 2, state the "PR is solving X" summary and the architecture verdict in at most 5 lines, then ask for confirmation.
+- In reading-tour mode, chat is the artifact: keep each stop to 1–2 lines with its `file:line` anchor.
+
 ## Explain the context before the diff
 
 - Assume Oscar has no prior knowledge of the repository, domain, or earlier discussion. Define the concepts needed to understand the change; do not assume a file list or identifier explains its role.
