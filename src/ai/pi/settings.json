@@ -2,7 +2,7 @@
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "defaultThinkingLevel": "medium",
   "defaultTools": ["read", "grep", "find", "ls", "subagent", "subagent_log"],
-  "skills": ["!skills/**", "~/dotfiles/src/ai/skills", "~/anvil/skills"],
+  "skills": ["!skills/**", "~/dotfiles/src/ai/skills", "~/anvil/ai/skills"],
   "prompts": ["!**"],
   "packages": [],
   "extensions": [

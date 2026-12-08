@@ -1,6 +1,6 @@
 ---
 name: postmortem
-description: Use when Oscar says a debugging investigation is done, or invokes /postmortem. This is the explicit "the investigation is over" signal debug doesn't have on its own - closes out a debug notebook by pruning it to the minimal proof, extracting reusable plumbing to ~/anvil/utils, and writing a dated summary to ~/anvil/postmortems.
+description: Use when Oscar says a debugging investigation is done, or invokes /postmortem. This is the explicit "the investigation is over" signal debug doesn't have on its own - closes out a debug notebook by pruning it to the minimal proof, extracting reusable plumbing to ~/anvil/notebooks/utils, and writing a dated summary to ~/anvil/notebooks/postmortems.
 ---
 
 # Postmortem
@@ -26,16 +26,16 @@ Make a dedicated deletion pass on the notebook. The final notebook is a reusable
 
 ## Step 2: Extract and audit reusable utilities
 
-Use `~/anvil/utils/<domain>.py` for non-trivial plumbing another investigation can reasonably reuse: authenticated client construction, live snapshot acquisition, Kafka consumption and schema decoding, repeated response parsing or normalization, domain identifiers shared across investigations.
+Use `~/anvil/notebooks/utils/<domain>.py` for non-trivial plumbing another investigation can reasonably reuse: authenticated client construction, live snapshot acquisition, Kafka consumption and schema decoding, repeated response parsing or normalization, domain identifiers shared across investigations.
 
-- Search `~/anvil/utils` for an existing domain module before creating one. Extend a matching module; create a new one only for a genuinely distinct domain.
+- Search `~/anvil/notebooks/utils` for an existing domain module before creating one. Extend a matching module; create a new one only for a genuinely distinct domain.
 - Keep incident-specific filters, comparisons, hypotheses, and presentation in the notebook, not in utils. Do not extract a helper merely to shorten the notebook.
 - Utilities must take important inputs explicitly, return typed data, and avoid hidden mutable state.
 - If the notebook has ad hoc plumbing that duplicates or overlaps an existing `utils` module, consolidate into the module rather than leaving two versions.
 
 ## Step 3: Write the postmortem
 
-File: `~/anvil/postmortems/YYYY_MM_DD-<slug>.md`, dated today. Use the debug notebook's own filename stem (without `.py`) as `<slug>` by default, so the postmortem and its source notebook are trivially pairable by name — only deviate if Oscar asks for a different slug.
+File: `~/anvil/notebooks/postmortems/YYYY_MM_DD-<slug>.md`, dated today. Use the debug notebook's own filename stem (without `.py`) as `<slug>` by default, so the postmortem and its source notebook are trivially pairable by name — only deviate if Oscar asks for a different slug.
 
 Format:
 
@@ -74,7 +74,7 @@ Delete the notebook when the investigation is static and complete, provided:
 
 - the postmortem preserves every unique diagnostic query, conclusion, and safe
   operator boundary;
-- reusable common actions or external-system plumbing live in `~/anvil/utils`;
+- reusable common actions or external-system plumbing live in `~/anvil/notebooks/utils`;
 - no repository file still references or imports the notebook; and
 - the notebook's Git state is understood, so deletion does not discard unrelated
   work.
@@ -85,7 +85,7 @@ notebooks by name, age, or category.
 
 ## Step 5: Retire stale or misleading archive entries
 
-While searching `~/anvil/notebooks` and `~/anvil/postmortems`, flag any existing
+While searching `~/anvil/notebooks` and `~/anvil/notebooks/postmortems`, flag any existing
 notebook or postmortem that no longer applies — the system was decommissioned,
 the described failure can no longer occur, or the recorded root cause was since
 found wrong or superseded — and would mislead a future `debug` search. Verify

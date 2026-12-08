@@ -33,17 +33,17 @@
   { "src": "~/dotfiles/src/ai/skills/postmortem", "dst": "~/.claude/skills/postmortem" },
   { "src": "~/dotfiles/src/ai/skills/postmortem", "dst": "~/.agents/skills/postmortem" },
   {
-    "src": "~/anvil/skills/applauncher-use",
+    "src": "~/anvil/ai/skills/applauncher-use",
     "dst": "~/.claude/skills/applauncher-use",
     "distros": ["ubuntu"]
   },
   {
-    "src": "~/anvil/skills/applauncher-use",
+    "src": "~/anvil/ai/skills/applauncher-use",
     "dst": "~/.agents/skills/applauncher-use",
     "distros": ["ubuntu"]
   },
-  { "src": "~/anvil/skills/learn", "dst": "~/.claude/skills/learn", "distros": ["manjaro"] },
-  { "src": "~/anvil/skills/learn", "dst": "~/.agents/skills/learn", "distros": ["manjaro"] },
+  { "src": "~/anvil/ai/skills/learn", "dst": "~/.claude/skills/learn", "distros": ["manjaro"] },
+  { "src": "~/anvil/ai/skills/learn", "dst": "~/.agents/skills/learn", "distros": ["manjaro"] },
   { "src": "~/dotfiles/src/ai/claude/settings.json", "dst": "~/.claude/settings.json" },
   { "src": "~/dotfiles/src/ai/claude/keybindings.json", "dst": "~/.claude/keybindings.json" },
   { "src": "~/dotfiles/src/ai/claude/themes", "dst": "~/.claude/themes" },
@@ -84,9 +84,9 @@
   { "src": "~/dotfiles/src/terminal/starship", "dst": "~/.config/starship" },
   { "src": "~/dotfiles/src/terminal/tmux/tmux.conf", "dst": "~/.config/tmux/tmux.conf" },
   {
-    "src": "~/anvil/skills/interview",
+    "src": "~/anvil/ai/skills/interview",
     "dst": "~/.claude/skills/interview",
     "distros": ["manjaro"]
   },
-  { "src": "~/anvil/skills/interview", "dst": "~/.agents/skills/interview", "distros": ["manjaro"] }
+  { "src": "~/anvil/ai/skills/interview", "dst": "~/.agents/skills/interview", "distros": ["manjaro"] }
 ]
