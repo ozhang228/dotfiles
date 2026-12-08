@@ -7,10 +7,8 @@ skip_if: Working in TypeScript, C++, or any non-Python language
 
 - Do not use timezone-naive datetimes
 - Prefer `Self` from `typing_extensions` instead of forward-referencing the class name.
-- When an API returns `fio.result.Result`, represent expected failures as `Err` and propagate them through reusable code without unwrapping; unwrap once at the application or top-level boundary.
 - When a function has two or more consecutive parameters of the same type, force keyword arguments using `*` to prevent accidental transposition.
 - Use keyword arguments at call sites when two consecutive parameters share a type or the function takes more than three parameters.
-- Prefer `ValidatedDataFrameMixin` (polars) over raw `pd.DataFrame` for typed schema validation.
 - Use Pydantic dataclasses for external data needing validation. Use standard `dataclasses.dataclass` for internal, vetted data types.
 - Parse external JSON source records into Pydantic domain models at the data-access boundary. Keep decoded JSON local to parsing; do not pass `JsonValue` or recursive JSON aliases through provider APIs.
 - Do not use `typing.Annotated`. For Pydantic constraints, declare the type normally and assign `Field(...)`
@@ -30,6 +28,4 @@ skip_if: Working in TypeScript, C++, or any non-Python language
 - Branch on enum values with `match`, not ternary expressions or `if`/`elif` chains, and handle every enum member explicitly.
 - For closed unions and enums, end each `match` with `case _ as unreachable: assert_never(unreachable)`. An open base class or external value may instead need an explicit unsupported-value case.
 - Keep internal-package `__init__.py` files empty. Re-export names from `__init__.py` only when the package intentionally defines a public-facing library API.
-- For Linux subprocess memory replays, read `VmRSS` and `VmHWM` from `/proc/self/status` inside the child. `resource.getrusage(RUSAGE_SELF).ru_maxrss` can carry a parent's earlier high-water mark across `fork`/`exec`; report the greater of `VmHWM` and sampled `VmRSS` as the observed peak, since the high-water reading can lag a sample.
-- When splitting a Dash Plotly chart into independently updated graphs, measure serialized payload as well as redraw work: each `go.Figure` repeats its default template. Set `template="none"` only after making the template properties in use explicit and checking rendered output.
 - In pytest, do not use fixtures, including `autouse` and `conftest.py` fixtures, to supply test dependencies; call plain helper functions in the test body instead (see `testing.md`). Mock httpx traffic with respx by decorating the test with `@respx.mock` (or using `with respx.mock:` in its body) and registering that test's routes inline, the way msw handlers are registered in TypeScript tests.

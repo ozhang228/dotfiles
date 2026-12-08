@@ -1,3 +1,8 @@
+---
+applies_to: Marimo notebooks
+skip_if: Not creating, editing, or running a Marimo notebook
+---
+
 # Marimo Notebooks
 
 - marimo requires every variable name to be globally unique across all cells in a notebook. Reusing a common name (e.g. `haircut`, `face_value`, `df`) in two different cells raises `MultipleDefinitionError` at runtime, not at write time, so it isn't caught by a type checker or linter.
@@ -10,4 +15,3 @@
 - Shared notebook utilities should expose small public functions for each useful boundary or transformation, such as fetch, validate, parse, and transform. A convenience function may compose those primitives for the common end-to-end path, but notebooks must also be able to call each stage directly.
 - Keep one-off plumbing in the notebook until a second caller exists. Move it to `notebooks/utils/` when it isolates a non-trivial external boundary or is genuinely shared; do not create result models or wrappers that merely repackage one call.
 - When Oscar asks to inspect a notebook, open it with `uv run marimo edit`, not `marimo run` or a static export, so the code remains visible alongside the results. Run it from the owning project (`~/anvil` for notebooks kept there) with `--host 0.0.0.0 --headless --watch`, keep the server running for review, and report the reachable URL and authentication token. When executing a notebook for results, use `marimo run --include-code` so the served notebook retains its code view too.
-- If a synchronous client starts its own asyncio event loop (for example, `PIPSource.build_snapshot`), call it from an async Marimo cell with `await asyncio.to_thread(...)`. Calling it directly inside Marimo's running loop raises `RuntimeError: Cannot run the event loop while another loop is running`.

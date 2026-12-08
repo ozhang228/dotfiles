@@ -103,7 +103,7 @@ Before writing new code, walk this and stop at the first rung that holds:
 - A name should say what a thing *is* or *does*, not how it's currently implemented or where it came from. 
 - If a name undersells fallible behavior (e.g. `query`, `get`, `fetch` for something that can raise or return an error), prefer a name that signals it
 - When picking between two reasonable names, prefer the one a new reader could guess the behavior of without opening the file.
-- Name files after the main concept they contain, specific enough to be unique within the repository. An abstraction takes the concept's name; each implementation takes what distinguishes it; tests mirror the file they cover. Names required by a tool or framework are exempt.
+- Apply the same to files and folders: name them after the concept they hold rather than a generic role, and let the surrounding path supply the rest of the context.
 
 ### Type annotations
 
