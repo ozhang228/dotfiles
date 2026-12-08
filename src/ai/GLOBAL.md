@@ -72,6 +72,10 @@ Optimize for low working memory: every reply should be actionable at a glance, w
 - Contain a recoverable failure to the smallest trustworthy unit, such as one item or metric. Keep unrelated results available and report the affected failure; escalate when identity or shared state is no longer reliable.
 - Make matches and switches over closed variants exhaustive in any language. Handle every variant and use the language's `never`/`assert_never` check where available. Use a broad fallback only for an intentionally open boundary, and handle unknown values explicitly.
 
+### Dependencies
+
+- Hard-pin every direct dependency to an exact version in the manifest (`package.json`, `pyproject.toml`, `Cargo.toml`, …), with no ranges.
+
 ### Simplicity ladder
 
 Before writing new code, walk this and stop at the first rung that holds:
