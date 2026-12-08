@@ -74,7 +74,7 @@ Optimize for low working memory: every reply should be actionable at a glance, w
 
 ### Dependencies
 
-- Hard-pin every direct dependency to an exact version in the manifest (`package.json`, `pyproject.toml`, `Cargo.toml`, …), with no ranges.
+- Hard-pin every direct dependency to an exact version in the manifest (`package.json`, `pyproject.toml`, `Cargo.toml`, …) if possible
 
 ### Simplicity ladder
 
