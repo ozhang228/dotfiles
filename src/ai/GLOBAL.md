@@ -125,9 +125,9 @@ Avoid shotgun parsing: finish parsing before acting on input, and push the burde
 
 ## Git & PR Workflow
 
-### Branch and worktree names
+### Branches and worktrees
 
-- Before creating a worktree, inspect the current branch and `git worktree list`. Reuse the current checkout or an existing worktree when it fits the task. A fresh worktree already created by Oscar or an earlier session satisfies the task's isolation requirement; do not automatically create another. Ask Oscar before creating another worktree unless he explicitly requested one for this task, even when isolation or a different branch/base would be useful.
+- Work on the current branch and checkout by default. Create a new branch or worktree only when Oscar asks for one, or when the task cannot be done safely in place (for example, it needs a different base while the checkout holds unrelated uncommitted work); in that case ask first.
 - Prefix AI-created Git branch names with `ai-` (for example, `ai-lib-ui-release`) unless Oscar supplies a branch name or a task-specific branch naming rule applies.
 - Do not add `ai-` to worktree directory names. Use `<repository>-<task>` (for example, `forge-lib-ui-release`). If Oscar supplies a worktree directory name, use it exactly. Branch names and worktree directory names are independent.
 
