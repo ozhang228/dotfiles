@@ -14,6 +14,12 @@ return {
     vtsls = {
       autoUseWorkspaceTsdk = true,
     },
+    typescript = {
+      preferences = { importModuleSpecifier = "non-relative" },
+    },
+    javascript = {
+      preferences = { importModuleSpecifier = "non-relative" },
+    },
   },
 
   on_attach = function(client)

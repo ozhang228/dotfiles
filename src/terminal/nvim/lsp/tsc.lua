@@ -23,6 +23,7 @@ return {
       },
       preferences = {
         useAliasesForRenames = false, -- important for renaming object keys
+        importModuleSpecifier = "non-relative",
       },
       inlayHints = {
         parameterNames = { enabled = "all" },
@@ -38,6 +39,7 @@ return {
       preferGoToSourceDefinition = true,
       preferences = {
         useAliasesForRenames = false,
+        importModuleSpecifier = "non-relative",
       },
       inlayHints = {
         parameterNames = { enabled = "all" },
