@@ -145,10 +145,10 @@
       "manjaro": "sudo pacman -S --needed --noconfirm hyprlock"
     }
   },
-  "hyprpanel": {
-    "check": "command -v ags",
+  "wayle": {
+    "check": "command -v wayle",
     "install": {
-      "manjaro": "yay -S --needed --noconfirm ags-hyprpanel-git"
+      "manjaro": "yay -S --needed --noconfirm wayle-bin"
     }
   },
   "cursor_theme": {
@@ -341,6 +341,12 @@
       "ubuntu": "mkdir -p ~/.local/share/fonts && curl -L https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/JetBrainsMono.zip -o /tmp/JetBrainsMono.zip && unzip -o /tmp/JetBrainsMono.zip -d ~/.local/share/fonts && rm /tmp/JetBrainsMono.zip && fc-cache -f",
       "manjaro": "sudo pacman -S --needed --noconfirm ttf-jetbrains-mono-nerd",
       "mac": "brew install --cask font-jetbrains-mono-nerd-font"
+    }
+  },
+  "bar_font": {
+    "check": "fc-list | grep -Fqi 'Ubuntu Nerd Font'",
+    "install": {
+      "manjaro": "sudo pacman -S --needed --noconfirm ttf-ubuntu-nerd"
     }
   },
   "curl": {

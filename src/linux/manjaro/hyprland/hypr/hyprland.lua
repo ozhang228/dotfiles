@@ -185,7 +185,7 @@ hl.config({
 		follow_mouse = 1,
 		force_no_accel = true,
 		accel_profile = "flat",
-		sensitivity = -0.3,
+		sensitivity = 0,
 		touchpad = {
 			natural_scroll = true,
 		},
@@ -195,10 +195,6 @@ hl.config({
 -- Example per-device config
 -- See https://wiki.hyprland.org/Configuring/Keywords/#per-device-input-configs for more
 
-hl.device({
-	name = "epic-mouse-v1",
-	sensitivity = -0.5,
-})
 
 --##################
 --## KEYBINDINGS ###
@@ -302,7 +298,7 @@ hl.workspace_rule({
 hl.on("hyprland.start", function()
 	hl.exec_cmd("[workspace 1 silent] " .. terminal)
 	hl.exec_cmd("[workspace 2 silent] " .. browser)
-	hl.exec_cmd("hyprpanel")
+	hl.exec_cmd("wayle panel start")
 	hl.exec_cmd("copyq --start-server")
 	hl.exec_cmd("handy --start-hidden")
 	hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/appimage-desktop.sh")
