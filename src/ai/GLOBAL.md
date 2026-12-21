@@ -97,6 +97,7 @@ Before writing new code, walk this and stop at the first rung that holds:
 
 - Prefer self-explanatory code over comments and docstrings. Add them for a non-obvious contract, external constraint, or upstream workaround that clearer code cannot express.
 - Preserve existing comments.
+- After migrating from an old tool or approach to a new one, write comments only about the new behavior. Do not mention or compare with what it replaced.
 - Avoid global state.
 - Unit tests should avoid live systems and persistent filesystem state.
 - String parsing: don't derive structured data by decoding it out of a string when a real structured field already carries it.

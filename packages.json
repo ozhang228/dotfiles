@@ -486,6 +486,13 @@
       "manjaro": "sudo pacman -S --needed --noconfirm bluez-utils && sudo sed -i 's/^#\\?ControllerMode = .*/ControllerMode = bredr/' /etc/bluetooth/main.conf && sudo systemctl enable --now bluetooth && sudo systemctl restart bluetooth"
     }
   },
+  "bluetooth_firmware": {
+    "comment": "Hardware-specific: the desktop's MediaTek MT7927 Wi-Fi/Bluetooth card. linux-firmware ships only its Wi-Fi blobs; without this the Bluetooth adapter fails to load firmware and never appears.",
+    "check": "test -e /usr/lib/firmware/mediatek/mt7927/BT_RAM_CODE_MT6639_2_1_hdr.bin || test -e /usr/lib/firmware/mediatek/mt7927/BT_RAM_CODE_MT6639_2_1_hdr.bin.zst",
+    "install": {
+      "manjaro": "yay -S --needed --noconfirm mt7927-bt-firmware"
+    }
+  },
   "wifi_powersave_off": {
     "comment": "Wi-Fi power saving adds latency spikes in games (seen on the MT7927 card). powersave = 2 turns it off for every connection.",
     "check": "test -f /etc/NetworkManager/conf.d/wifi-powersave-off.conf",

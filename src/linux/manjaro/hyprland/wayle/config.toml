@@ -1,6 +1,6 @@
 [general]
 font-sans = "Ubuntu Nerd Font"
-font-mono = "JetBrainsMono Nerd Font"
+font-mono = "Ubuntu Nerd Font"
 
 [styling]
 rounding = "md"
@@ -31,12 +31,43 @@ button-label-size = 1.15
 
 [[bar.layout]]
 monitor = "*"
-left = ["dashboard", "hyprland-workspaces", "window-title", "network", "bluetooth"]
+left = ["dashboard", "hyprland-workspaces", "network", "bluetooth"]
 center = ["clock"]
 right = ["systray", "cpu", "ram", "volume", "battery"]
 
 [modules.clock]
+icon-color = "#f5c2e7"
+label-color = "#f5c2e7"
 format = "%a %m/%d - %I:%M:%S %p"
 
 [modules.network]
+icon-color = "#b4befe"
+label-color = "#b4befe"
 label-max-length = 40
+
+[modules.hyprland-workspaces]
+label-size = 0.9
+app-icons-show = true
+
+[modules.dashboard]
+icon-color = "#f9e2af"
+
+[modules.bluetooth]
+icon-color = "#89dceb"
+label-color = "#89dceb"
+
+[modules.cpu]
+icon-color = "#f38ba8"
+label-color = "#f38ba8"
+
+[modules.ram]
+icon-color = "#f9e2af"
+label-color = "#f9e2af"
+
+[modules.volume]
+icon-color = "#eba0ac"
+label-color = "#eba0ac"
+
+[modules.battery]
+icon-color = "#f9e2af"
+label-color = "#f9e2af"
