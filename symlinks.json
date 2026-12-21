@@ -209,5 +209,10 @@
     "src": "~/anvil/ai/skills/interview",
     "dst": "~/.agents/skills/interview",
     "distros": ["manjaro"]
+  },
+  {
+    "src": "~/dotfiles/src/linux/manjaro/applications/steam.desktop",
+    "dst": "~/.local/share/applications/steam.desktop",
+    "distros": ["manjaro"]
   }
 ]
