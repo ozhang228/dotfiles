@@ -8,6 +8,7 @@ from domain.distro import Distro
 
 
 class Package(BaseModel):
+    comment: str | None = None
     check: str | None = None
     install: dict[Distro, str]
 

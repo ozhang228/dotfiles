@@ -1,5 +1,6 @@
 import argparse
 import subprocess
+import threading
 from pathlib import Path
 
 from pydantic import BaseModel, Field
@@ -26,9 +27,21 @@ class Arguments(BaseModel):
 console = Console()
 
 
+def keep_sudo_alive() -> None:
+    subprocess.run(["sudo", "-v"], check=True)
+
+    def refresh() -> None:
+        while True:
+            subprocess.run(["sudo", "-n", "-v"], stderr=subprocess.DEVNULL)
+            threading.Event().wait(60)
+
+    threading.Thread(target=refresh, daemon=True).start()
+
+
 def run_packages(distro: Distro, file: Path | None) -> None:
     packages = load_packages([file or ROOT_DIR / "packages.json"])
     failures: list[tuple[str, str]] = []
+    keep_sudo_alive()
 
     console.print(f"[bold]Packages ({distro})[/bold]")
     for package_id, package in packages.items():
@@ -37,21 +50,21 @@ def run_packages(distro: Distro, file: Path | None) -> None:
             console.print(f"  [dim]- {package_id} (not available on {distro})[/dim]")
             continue
 
-        console.print(f"  Checking {package_id}...")
-        result = install_package(package, install_cmd)
+        with console.status(f"  {package_id}..."):
+            result = install_package(package, install_cmd)
         match result:
             case Ok("already_present"):
                 console.print(f"  [dim]· {package_id}[/dim]")
             case Ok(_):
                 console.print(f"  [green]✓[/green] {package_id}")
             case Err(error):
-                console.print(f"  [red]✗[/red] {package_id}")
+                console.print(f"  [red]✗[/red] {package_id}\n{error}")
                 failures.append((package_id, error))
 
     if failures:
         console.print("\n[bold red]Failed:[/bold red]")
-        for package_id, error in failures:
-            console.print(f"  {package_id}: {error}")
+        for package_id, _ in failures:
+            console.print(f"  {package_id}")
         console.print(f"\n[red]{len(failures)} failed[/red]")
     else:
         console.print("\n[green]All packages installed[/green]")

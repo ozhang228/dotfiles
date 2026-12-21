@@ -14,25 +14,47 @@
     }
   },
   "node_js": {
-    "check": "command -v node",
+    "check": "bash -c '. ~/.nvm/nvm.sh && command -v node'",
     "install": {
-      "manjaro": "nvm install --lts",
-      "ubuntu": "nvm install --lts",
-      "mac": "nvm install --lts"
+      "manjaro": "bash -c '. ~/.nvm/nvm.sh && nvm install --lts'",
+      "ubuntu": "bash -c '. ~/.nvm/nvm.sh && nvm install --lts'",
+      "mac": "bash -c '. ~/.nvm/nvm.sh && nvm install --lts'"
+    }
+  },
+  "oxfmt": {
+    "check": "bash -c '. ~/.nvm/nvm.sh && command -v oxfmt'",
+    "install": {
+      "manjaro": "bash -c '. ~/.nvm/nvm.sh && npm install -g oxfmt@0.83.0'",
+      "ubuntu": "bash -c '. ~/.nvm/nvm.sh && npm install -g oxfmt@0.83.0'",
+      "mac": "bash -c '. ~/.nvm/nvm.sh && npm install -g oxfmt@0.83.0'"
+    }
+  },
+  "oxlint": {
+    "check": "bash -c '. ~/.nvm/nvm.sh && command -v oxlint'",
+    "install": {
+      "manjaro": "bash -c '. ~/.nvm/nvm.sh && npm install -g oxlint@1.98.0'",
+      "ubuntu": "bash -c '. ~/.nvm/nvm.sh && npm install -g oxlint@1.98.0'",
+      "mac": "bash -c '. ~/.nvm/nvm.sh && npm install -g oxlint@1.98.0'"
+    }
+  },
+  "base_tools": {
+    "check": "command -v uv && command -v make && command -v fish",
+    "install": {
+      "manjaro": "sudo pacman -S --needed --noconfirm base-devel uv fish"
     }
   },
   "mermaid_cli": {
-    "check": "command -v mmdc",
+    "check": "bash -c '. ~/.nvm/nvm.sh && command -v mmdc'",
     "install": {
-      "ubuntu": "npm install -g @mermaid-js/mermaid-cli@11.12.0",
-      "manjaro": "npm install -g @mermaid-js/mermaid-cli@11.12.0",
-      "mac": "npm install -g @mermaid-js/mermaid-cli@11.12.0"
+      "ubuntu": "bash -c '. ~/.nvm/nvm.sh && npm install -g @mermaid-js/mermaid-cli@11.12.0'",
+      "manjaro": "bash -c '. ~/.nvm/nvm.sh && npm install -g @mermaid-js/mermaid-cli@11.12.0'",
+      "mac": "bash -c '. ~/.nvm/nvm.sh && npm install -g @mermaid-js/mermaid-cli@11.12.0'"
     }
   },
   "vivaldi": {
     "check": "command -v vivaldi || test -d /Applications/Vivaldi.app || test -d \"$HOME/Applications/Vivaldi.app\"",
     "install": {
-      "manjaro": "sudo pacman -S vivaldi",
+      "manjaro": "sudo pacman -S --needed --noconfirm vivaldi",
       "ubuntu": "echo 'install vivaldi manually or just use chrome'",
       "mac": "brew install --cask vivaldi"
     }
@@ -41,7 +63,7 @@
     "check": "command -v lazygit",
     "install": {
       "ubuntu": "sh ~/dotfiles/setup/ubuntu/lazygit.sh",
-      "manjaro": "sudo pacman -S lazygit",
+      "manjaro": "sudo pacman -S --needed --noconfirm lazygit",
       "mac": "brew install lazygit"
     }
   },
@@ -84,73 +106,73 @@
   "hyprland": {
     "check": "command -v hyprland",
     "install": {
-      "manjaro": "sudo pacman -S hyprland"
+      "manjaro": "sudo pacman -S --needed --noconfirm hyprland"
     }
   },
   "hyprcursor": {
     "check": "pacman -Q hyprcursor",
     "install": {
-      "manjaro": "sudo pacman -S hyprcursor"
+      "manjaro": "sudo pacman -S --needed --noconfirm hyprcursor"
     }
   },
   "hyprpaper": {
     "check": "command -v hyprpaper",
     "install": {
-      "manjaro": "sudo pacman -S hyprpaper"
+      "manjaro": "sudo pacman -S --needed --noconfirm hyprpaper"
     }
   },
   "xdg-desktop-portal-hyprland": {
     "check": "pacman -Q xdg-desktop-portal-hyprland",
     "install": {
-      "manjaro": "sudo pacman -S xdg-desktop-portal-hyprland"
+      "manjaro": "sudo pacman -S --needed --noconfirm xdg-desktop-portal-hyprland"
     }
   },
   "xdg-desktop-portal-gtk": {
     "check": "pacman -Q xdg-desktop-portal-gtk",
     "install": {
-      "manjaro": "sudo pacman -S xdg-desktop-portal-gtk"
+      "manjaro": "sudo pacman -S --needed --noconfirm xdg-desktop-portal-gtk"
     }
   },
   "hypridle": {
     "check": "command -v hypridle",
     "install": {
-      "manjaro": "sudo pacman -S hypridle"
+      "manjaro": "sudo pacman -S --needed --noconfirm hypridle"
     }
   },
   "hyprlock": {
     "check": "command -v hyprlock",
     "install": {
-      "manjaro": "sudo pacman -S hyprlock"
+      "manjaro": "sudo pacman -S --needed --noconfirm hyprlock"
     }
   },
   "hyprpanel": {
     "check": "command -v ags",
     "install": {
-      "manjaro": "yay -S ags-hyprpanel-git"
+      "manjaro": "yay -S --needed --noconfirm ags-hyprpanel-git"
     }
   },
   "cursor_theme": {
     "check": "pacman -Q bibata-cursor-theme",
     "install": {
-      "manjaro": "yay -S bibata-cursor-theme"
+      "manjaro": "yay -S --needed --noconfirm bibata-cursor-theme"
     }
   },
   "hyprshot": {
     "check": "command -v hyprshot",
     "install": {
-      "manjaro": "yay -S hyprshot"
+      "manjaro": "yay -S --needed --noconfirm hyprshot"
     }
   },
   "handy": {
     "check": "command -v handy && command -v wtype && command -v wl-copy",
     "install": {
-      "manjaro": "sudo pacman -S --needed wtype wl-clipboard && yay -S --needed handy-bin"
+      "manjaro": "sudo pacman -S --needed --noconfirm wtype wl-clipboard && yay -S --needed --noconfirm handy-bin"
     }
   },
   "hyprpolkitagent": {
     "check": "pacman -Q hyprpolkitagent",
     "install": {
-      "manjaro": "sudo pacman -S hyprpolkitagent"
+      "manjaro": "sudo pacman -S --needed --noconfirm hyprpolkitagent"
     }
   },
   "polybar": {
@@ -162,7 +184,7 @@
   "xdotool": {
     "check": "command -v xdotool",
     "install": {
-      "manjaro": "sudo pacman -S xdotool",
+      "manjaro": "sudo pacman -S --needed --noconfirm xdotool",
       "ubuntu": "sudo apt install xdotool"
     }
   },
@@ -181,7 +203,7 @@
   "rofi": {
     "check": "command -v rofi",
     "install": {
-      "manjaro": "sudo pacman -S rofi-wayland",
+      "manjaro": "sudo pacman -S --needed --noconfirm rofi-wayland",
       "ubuntu": "sudo apt install rofi"
     }
   },
@@ -213,14 +235,14 @@
     "check": "command -v copyq",
     "install": {
       "ubuntu": "sudo apt install copyq",
-      "manjaro": "sudo pacman -S copyq",
+      "manjaro": "sudo pacman -S --needed --noconfirm copyq",
       "mac": "brew install copyq"
     }
   },
   "fastfetch": {
     "check": "command -v fastfetch",
     "install": {
-      "manjaro": "sudo pacman -S fastfetch",
+      "manjaro": "sudo pacman -S --needed --noconfirm fastfetch",
       "mac": "brew install --cask fastfetch",
       "ubuntu": "sh ~/dotfiles/setup/ubuntu/fastfetch.sh"
     }
@@ -229,14 +251,14 @@
     "check": "command -v kitty",
     "install": {
       "ubuntu": "curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin && ln -sf ~/.local/kitty.app/bin/kitty ~/.local/kitty.app/bin/kitten ~/.local/bin/ && sudo apt-get install -y kitty-terminfo",
-      "manjaro": "sudo pacman -S kitty",
+      "manjaro": "sudo pacman -S --needed --noconfirm kitty",
       "mac": "brew install kitty"
     }
   },
   "lsd": {
     "check": "command -v lsd",
     "install": {
-      "manjaro": "sudo pacman -S lsd",
+      "manjaro": "sudo pacman -S --needed --noconfirm lsd",
       "ubuntu": "sudo apt install lsd",
       "mac": "brew install lsd"
     }
@@ -245,7 +267,7 @@
     "check": "command -v nvim",
     "install": {
       "ubuntu": "sh ~/dotfiles/setup/ubuntu/nvim.sh",
-      "manjaro": "sudo pacman -S neovim",
+      "manjaro": "sudo pacman -S --needed --noconfirm neovim",
       "mac": "brew install neovim"
     }
   },
@@ -253,14 +275,14 @@
     "check": "command -v rg",
     "install": {
       "ubuntu": "sudo apt install ripgrep",
-      "manjaro": "sudo pacman -S ripgrep",
+      "manjaro": "sudo pacman -S --needed --noconfirm ripgrep",
       "mac": "brew install ripgrep"
     }
   },
   "fzf": {
     "check": "fzf --help 2>/dev/null | grep -q '\\[no\\]info'",
     "install": {
-      "manjaro": "sudo pacman -S fzf",
+      "manjaro": "sudo pacman -S --needed --noconfirm fzf",
       "ubuntu": "mkdir -p ~/.local/bin && curl -fsSL https://github.com/junegunn/fzf/releases/download/v0.74.3/fzf-0.74.3-linux_amd64.tar.gz | tar -xz -C ~/.local/bin",
       "mac": "brew install fzf"
     }
@@ -269,7 +291,7 @@
     "check": "command -v gh",
     "install": {
       "ubuntu": "sudo apt install gh",
-      "manjaro": "sudo pacman -S github-cli",
+      "manjaro": "sudo pacman -S --needed --noconfirm github-cli",
       "mac": "brew install gh"
     }
   },
@@ -277,8 +299,16 @@
     "check": "command -v clang-tidy || test -x /opt/homebrew/opt/llvm/bin/clang-tidy || test -x /usr/local/opt/llvm/bin/clang-tidy",
     "install": {
       "ubuntu": "sudo apt install clang-tools",
-      "manjaro": "sudo pacman -S clang",
+      "manjaro": "sudo pacman -S --needed --noconfirm clang",
       "mac": "brew install llvm"
+    }
+  },
+  "rust": {
+    "check": "command -v cargo",
+    "install": {
+      "manjaro": "sudo pacman -S --needed --noconfirm rust",
+      "ubuntu": "sudo apt install -y cargo",
+      "mac": "brew install rust"
     }
   },
   "treesitter-cli": {
@@ -293,7 +323,7 @@
     "check": "command -v clang",
     "install": {
       "ubuntu": "sudo apt install clang",
-      "manjaro": "sudo pacman -S clang",
+      "manjaro": "sudo pacman -S --needed --noconfirm clang",
       "mac": "brew install llvm"
     }
   },
@@ -301,7 +331,7 @@
     "check": "command -v xclip || command -v pbcopy",
     "install": {
       "ubuntu": "sudo apt install xclip",
-      "manjaro": "sudo pacman -S xclip",
+      "manjaro": "sudo pacman -S --needed --noconfirm xclip",
       "mac": "echo 'Built-in pbcopy/pbpaste'"
     }
   },
@@ -309,7 +339,7 @@
     "check": "if [ \"$(uname)\" = Darwin ]; then test -e ~/Library/Fonts/JetBrainsMonoNerdFontMono-Regular.ttf; else fc-list | grep -Fqi 'JetBrainsMono Nerd Font Mono'; fi",
     "install": {
       "ubuntu": "mkdir -p ~/.local/share/fonts && curl -L https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/JetBrainsMono.zip -o /tmp/JetBrainsMono.zip && unzip -o /tmp/JetBrainsMono.zip -d ~/.local/share/fonts && rm /tmp/JetBrainsMono.zip && fc-cache -f",
-      "manjaro": "sudo pacman -S ttf-jetbrains-mono-nerd",
+      "manjaro": "sudo pacman -S --needed --noconfirm ttf-jetbrains-mono-nerd",
       "mac": "brew install --cask font-jetbrains-mono-nerd-font"
     }
   },
@@ -317,7 +347,7 @@
     "check": "command -v curl",
     "install": {
       "ubuntu": "sudo apt install curl",
-      "manjaro": "sudo pacman -S curl",
+      "manjaro": "sudo pacman -S --needed --noconfirm curl",
       "mac": "brew install curl"
     }
   },
@@ -325,7 +355,7 @@
     "check": "command -v jq",
     "install": {
       "ubuntu": "sudo apt install jq",
-      "manjaro": "sudo pacman -S jq",
+      "manjaro": "sudo pacman -S --needed --noconfirm jq",
       "mac": "brew install jq"
     }
   },
@@ -333,7 +363,7 @@
     "check": "command -v luarocks",
     "install": {
       "ubuntu": "sudo apt install luarocks",
-      "manjaro": "sudo pacman -S luarocks",
+      "manjaro": "sudo pacman -S --needed --noconfirm luarocks",
       "mac": "brew install luarocks"
     }
   },
@@ -341,30 +371,30 @@
     "check": "command -v tectonic",
     "install": {
       "ubuntu": "sudo snap install tectonic",
-      "manjaro": "sudo pacman -S tectonic",
+      "manjaro": "sudo pacman -S --needed --noconfirm tectonic",
       "mac": "brew install tectonic"
     }
   },
   "default_shell": {
     "check": "echo $SHELL | grep -q fish",
     "install": {
-      "ubuntu": "chsh -s $(which fish)",
-      "manjaro": "chsh -s $(which fish)",
-      "mac": "chsh -s $(which fish)"
+      "ubuntu": "sudo chsh -s \"$(command -v fish)\" \"$USER\"",
+      "manjaro": "sudo chsh -s \"$(command -v fish)\" \"$USER\"",
+      "mac": "sudo chsh -s \"$(command -v fish)\" \"$USER\""
     }
   },
   "starship": {
     "check": "command -v starship",
     "install": {
       "ubuntu": "sh ~/dotfiles/setup/ubuntu/starship.sh",
-      "manjaro": "sudo pacman -S starship",
+      "manjaro": "sudo pacman -S --needed --noconfirm starship",
       "mac": "brew install starship"
     }
   },
   "tmux": {
     "check": "command -v tmux",
     "install": {
-      "manjaro": "sudo pacman -S tmux",
+      "manjaro": "sudo pacman -S --needed --noconfirm tmux",
       "ubuntu": "sudo apt install tmux",
       "mac": "brew install tmux"
     }
@@ -381,14 +411,22 @@
     "check": "command -v bwrap",
     "install": {
       "ubuntu": "sudo apt install bubblewrap",
-      "manjaro": "sudo pacman -S bubblewrap"
+      "manjaro": "sudo pacman -S --needed --noconfirm bubblewrap"
     }
   },
   "socat": {
     "check": "command -v socat",
     "install": {
       "ubuntu": "sudo apt install socat",
-      "manjaro": "sudo pacman -S socat"
+      "manjaro": "sudo pacman -S --needed --noconfirm socat"
+    }
+  },
+  "pi": {
+    "check": "bash -c '. ~/.nvm/nvm.sh && command -v pi'",
+    "install": {
+      "manjaro": "bash -c '. ~/.nvm/nvm.sh && npm install -g @mariozechner/pi-coding-agent@0.73.1'",
+      "ubuntu": "bash -c '. ~/.nvm/nvm.sh && npm install -g @mariozechner/pi-coding-agent@0.73.1'",
+      "mac": "bash -c '. ~/.nvm/nvm.sh && npm install -g @mariozechner/pi-coding-agent@0.73.1'"
     }
   },
   "pi-sandbox": {
@@ -403,6 +441,58 @@
     "install": {
       "manjaro": "bash ~/dotfiles/setup/scripts/tmux-weekly-restart.sh",
       "ubuntu": "bash ~/dotfiles/setup/scripts/tmux-weekly-restart.sh"
+    }
+  },
+  "claude_code": {
+    "check": "command -v claude || test -x ~/.local/bin/claude",
+    "install": {
+      "manjaro": "curl -fsSL https://claude.ai/install.sh | bash",
+      "ubuntu": "curl -fsSL https://claude.ai/install.sh | bash",
+      "mac": "curl -fsSL https://claude.ai/install.sh | bash"
+    }
+  },
+  "codex": {
+    "check": "command -v codex",
+    "install": {
+      "manjaro": "sudo pacman -S --needed --noconfirm openai-codex",
+      "ubuntu": "bash -c '. ~/.nvm/nvm.sh && npm install -g @openai/codex@0.179.0'",
+      "mac": "brew install codex"
+    }
+  },
+  "nvidia_driver": {
+    "comment": "Hardware-specific: desktop with a GTX 1080 (Pascal). mhwd picks the Nvidia driver that still supports Pascal (580xx). Without it nouveau leaves the GPU at its lowest clocks. Reboot after installing.",
+    "check": "lsmod | grep -q '^nvidia '",
+    "install": {
+      "manjaro": "sudo mhwd -a pci nonfree 0300"
+    }
+  },
+  "gaming": {
+    "comment": "Steam plus gamemode (CPU and GPU performance mode while a game runs) and mangohud (FPS overlay).",
+    "check": "pacman -Q steam gamemode lib32-gamemode mangohud",
+    "install": {
+      "manjaro": "sudo pacman -S --needed --noconfirm steam gamemode lib32-gamemode mangohud"
+    }
+  },
+  "bluetooth": {
+    "comment": "ControllerMode = bredr (classic Bluetooth only) makes AirPods pair and connect reliably; dual mode tends to fail with them.",
+    "check": "command -v bluetoothctl && grep -q '^ControllerMode = bredr' /etc/bluetooth/main.conf && systemctl is-enabled --quiet bluetooth",
+    "install": {
+      "manjaro": "sudo pacman -S --needed --noconfirm bluez-utils && sudo sed -i 's/^#\\?ControllerMode = .*/ControllerMode = bredr/' /etc/bluetooth/main.conf && sudo systemctl enable --now bluetooth && sudo systemctl restart bluetooth"
+    }
+  },
+  "wifi_powersave_off": {
+    "comment": "Wi-Fi power saving adds latency spikes in games (seen on the MT7927 card). powersave = 2 turns it off for every connection.",
+    "check": "test -f /etc/NetworkManager/conf.d/wifi-powersave-off.conf",
+    "install": {
+      "manjaro": "printf '[connection]\\nwifi.powersave = 2\\n' | sudo tee /etc/NetworkManager/conf.d/wifi-powersave-off.conf && sudo systemctl reload NetworkManager"
+    }
+  },
+  "delta": {
+    "check": "command -v delta",
+    "install": {
+      "manjaro": "sudo pacman -S --needed --noconfirm git-delta",
+      "ubuntu": "sudo apt install -y git-delta",
+      "mac": "brew install git-delta"
     }
   }
 }

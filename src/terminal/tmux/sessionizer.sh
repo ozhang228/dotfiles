@@ -24,7 +24,11 @@ collect_candidates() {
     local root
 
     for root in ~/forge ~/dotfiles ~/blog ~/anvil; do
-        [ -d "$root" ] && candidates+=("$root")
+        if [ -d "$root" ]; then
+            candidates+=("$root")
+        else
+            tmux display-message "sessionizer: $root does not exist, skipping it" 2>/dev/null || true
+        fi
     done
 }
 
