@@ -295,6 +295,7 @@ hl.workspace_rule({
 
 -- Autostart
 hl.on("hyprland.start", function()
+	hl.exec_cmd([[hyprctl dispatch "hl.dsp.focus({ workspace = 1 })"]])
 	hl.exec_cmd("[workspace 1 silent] " .. terminal)
 	hl.exec_cmd("[workspace 2 silent] " .. browser)
 	hl.exec_cmd("wayle panel start")
