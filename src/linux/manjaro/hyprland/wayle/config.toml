@@ -71,3 +71,6 @@ label-color = "#eba0ac"
 [modules.battery]
 icon-color = "#f9e2af"
 label-color = "#f9e2af"
+
+[osd]
+enabled = false

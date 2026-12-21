@@ -279,6 +279,14 @@
       "mac": "brew install ripgrep"
     }
   },
+  "fd": {
+    "check": "command -v fd || command -v fdfind",
+    "install": {
+      "ubuntu": "sudo apt install fd-find",
+      "manjaro": "sudo pacman -S --needed --noconfirm fd",
+      "mac": "brew install fd"
+    }
+  },
   "fzf": {
     "check": "fzf --help 2>/dev/null | grep -q '\\[no\\]info'",
     "install": {
