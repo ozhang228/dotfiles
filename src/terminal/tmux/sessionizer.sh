@@ -311,7 +311,7 @@ open_popup() {
     # 8 rows of input, list, and footer borders.
     height=$(( rows + 8 ))
     [ "$height" -le $(( client_height * 8 / 10 )) ] || height=$(( client_height * 8 / 10 ))
-    tmux display-popup -B -w "$width" -h "$height" -c "$client" \
+    tmux display-popup -B -s 'bg=#24273a' -w "$width" -h "$height" -c "$client" \
         -e "TMUX_SESSIONIZER_CLIENT=$client" -e "SESSIONIZER_WIDTH=$width" \
         -e "SESSIONIZER_LIST_FILE=$list_file" \
         -E "$SCRIPT_Q"

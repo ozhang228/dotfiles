@@ -21,14 +21,13 @@ hl.monitor({
 })
 -- Hardware-specific: 3440x1440 ultrawide on the desktop over HDMI. Its EDID also
 -- offers a fake 3840x2160 mode, which "highres" would pick. HDMI tops out at
--- about 60 Hz here; use DisplayPort (DP-1 below) for a higher refresh rate.
+-- 60 Hz here; the monitor (Alienware AW3425DWM) reaches 180 Hz over DisplayPort.
 hl.monitor({
 	output = "HDMI-A-1",
 	mode = "3440x1440@59.97",
 	position = "0x0",
 	scale = 1,
 })
--- Hardware-specific: the same ultrawide over DisplayPort, with a custom modeline (about 80 Hz).
 hl.monitor({
 	output = "DP-1",
 	mode = "modeline 571.75 3440 3712 4088 4736 1440 1443 1453 1510 -hsync +vsync",
