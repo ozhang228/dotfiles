@@ -66,8 +66,8 @@ hl.config({
 		allow_tearing = false,
 		layout = "dwindle",
 		col = {
-			active_border = theme.border,
-			inactive_border = theme.fg_subtle,
+			active_border = theme.accent,
+			inactive_border = theme.bg_alt,
 		},
 	},
 })
@@ -90,8 +90,8 @@ hl.config({
 		shadow = {
 			enabled = true,
 			range = 6,
-			color = theme.fg_subtle,
-			color_inactive = theme.fg_subtle,
+			color = theme.accent,
+			color_inactive = theme.bg,
 		},
 		-- https://wiki.hyprland.org/Configuring/Variables/#blur
 		blur = {
