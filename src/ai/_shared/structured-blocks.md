@@ -30,20 +30,28 @@ per-skill checklist.
 
 ```css
 :root {
-  color-scheme: dark;
-  --bg: #24273a; --surface: #363a4f; --surface-2: #494d64; --line: #5b6078;
-  --ink: #cad3f5; --muted: #b8c0e0; --accent: #8aadf4; --accent-soft: #333b56;
-  --add: #a6da95; --add-bg: #384248; --add-line: #4b5d55;
-  --del: #ee99a0; --del-bg: #423548; --del-line: #604456;
-  --warn: #eed49f; --warn-bg: #424149;
-  --radius: 8px;
-  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-  --sans: -apple-system, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  color-scheme: light;
+  --bg: #f8f8f9; --surface: #ffffff; --surface-2: #f0f0f2; --line: #e3e3e7;
+  --ink: #1c1c22; --muted: #5f5f69; --accent: #8839ef; --accent-soft: #f1e8fd;
+  --add: #18794e; --add-bg: #e6f4ec; --add-line: #cfe8da;
+  --del: #c62a2f; --del-bg: #fcebec; --del-line: #f6d5d7;
+  --warn: #8f5600; --warn-bg: #fbf1dd;
+  --number: #1d5fc4;
+  --radius: 12px;
+  --mono: "JetBrains Mono", "JetBrainsMono Nerd Font", ui-monospace, Menlo, Consolas, monospace;
+  --sans: "Inter Variable", Inter, -apple-system, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
 }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); }
+main { max-width: 920px; margin: 0 auto; padding: 40px 20px 80px; }
+h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.2; font-weight: 650; letter-spacing: -0.02em; }
+h2 { margin: 56px 0 12px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+main > p { max-width: 70ch; }
+main code { font-family: var(--mono); font-size: 0.9em; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .badge {
-  font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: 0.02em;
-  padding: 1px 6px; border-radius: 4px; text-transform: uppercase; flex: 0 0 auto;
+  font-family: var(--sans); font-size: 12px; font-weight: 500;
+  padding: 2px 9px; border-radius: 99px; flex: 0 0 auto;
 }
 .badge.added { color: var(--add); background: var(--add-bg); }
 .badge.removed { color: var(--del); background: var(--del-bg); }
@@ -51,11 +59,16 @@ per-skill checklist.
 .badge.renamed { color: var(--warn); background: var(--warn-bg); }
 ```
 
-Catppuccin Macchiato is the default palette for local AI artifacts. Copy these
+Latte Ink is the default palette for local AI artifacts: white cards on a
+near-white page with one purple accent. Copy these
 shared tokens unchanged unless the user requests a different theme. Never
 hard-code a hex color inside a block's own markup; reference
 the token. Reserve green and red for semantic added/success and
 removed/failure states.
+
+Keep pages quiet: write labels in sentence case, let spacing and surface steps
+separate content before adding a border, and put color on a dot, badge, or list
+marker instead of whole sentences or card edges.
 
 ## Block: section navigation (`section-nav`)
 
@@ -63,8 +76,8 @@ Use only when an artifact has more than five substantial sections. Keep it a
 compact strip of real anchor links; short documents read better without it.
 
 ```css
-.section-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.section-nav a { padding: 5px 9px; border-radius: 5px; background: var(--surface-2); color: var(--muted); text-decoration: none; font-size: 12px; }
+.section-nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 16px 0 24px; }
+.section-nav a { padding: 4px 0; color: var(--muted); text-decoration: none; font-size: 13.5px; }
 .section-nav a:hover { color: var(--ink); }
 ```
 
@@ -86,15 +99,15 @@ numbers, numbered markers anchored to specific lines, notes listed below the
 diff so the reviewer reads intent before line noise.
 
 ```css
-.diff-head { display: flex; align-items: center; gap: 10px; padding: 9px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12.5px; }
+.diff-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12.5px; }
 .diff-head .path { color: var(--ink); }
 .diff-head .summary { color: var(--muted); font-family: var(--sans); font-size: 12.5px; margin-left: auto; text-align: right; }
 .diff-split { display: grid; grid-template-columns: 1fr 1fr; font-family: var(--mono); font-size: 12.5px; }
 .diff-pane + .diff-pane { border-left: 1px solid var(--line); }
 .diff-pane { overflow-x: auto; }
 .diff-row { display: grid; grid-template-columns: 34px 1fr; width: max-content; min-width: 100%; }
-.diff-row .ln { color: var(--muted); text-align: right; padding: 1px 8px; user-select: none; font-variant-numeric: tabular-nums; opacity: 0.7; }
-.diff-row .code { padding: 1px 14px 1px 4px; white-space: pre; }
+.diff-row .ln { color: var(--muted); text-align: right; padding: 3px 8px; user-select: none; font-variant-numeric: tabular-nums; opacity: 0.7; }
+.diff-row .code { padding: 3px 14px 3px 4px; white-space: pre; }
 .diff-row.add { background: var(--add-bg); }
 .diff-row.add .code { color: var(--add); }
 .diff-row.add .ln { background: var(--add-line); }
@@ -180,10 +193,10 @@ tree — no JSON library, expand/collapse is free with the browser.
 ```css
 .endpoint { padding: 16px 18px; }
 .endpoint-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.method-pill { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
+.method-pill { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
 .endpoint-head .path { font-family: var(--mono); font-size: 14px; }
 .endpoint-desc { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
-.endpoint h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 14px 0 6px; }
+.endpoint h4 { font-size: 13px; font-weight: 500; color: var(--muted); margin: 14px 0 6px; }
 details.json-explorer summary { cursor: pointer; font-family: var(--mono); font-size: 12.5px; color: var(--ink); background: var(--surface-2); padding: 8px 10px; border-radius: 6px; list-style: none; }
 details.json-explorer summary::-webkit-details-marker { display: none; }
 details.json-explorer summary::before { content: "▸ "; color: var(--muted); }
@@ -191,7 +204,7 @@ details.json-explorer[open] summary::before { content: "▾ "; }
 details.json-explorer pre { font-family: var(--mono); font-size: 12.5px; margin: 6px 0 0; padding: 10px 12px; background: var(--surface-2); border-radius: 6px; overflow-x: auto; }
 .jk { color: var(--accent); }
 .js { color: var(--add); }
-.jn { color: #c6a0f6; }
+.jn { color: var(--number); }
 ```
 
 ```html
@@ -226,7 +239,7 @@ other block (commonly `api-endpoint`) inside each column.
 ```css
 .before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 720px) { .before-after { grid-template-columns: 1fr; } }
-.ba-col h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 8px; font-weight: 700; }
+.ba-col h3 { font-size: 13.5px; color: var(--muted); margin: 0 0 8px; font-weight: 500; }
 .ba-col h3.after { color: var(--accent); }
 ```
 
@@ -249,10 +262,11 @@ why the remaining identity/order/transaction state is still trustworthy.
 
 ```css
 .boundary-matrix { margin: 16px 0; overflow-x: auto; }
-.boundary-matrix table { min-width: 680px; width: 100%; border-collapse: collapse; font-size: 13px; }
-.boundary-matrix th { text-align: left; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
-.boundary-matrix th, .boundary-matrix td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.scope-pill { display: inline-flex; padding: 2px 7px; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-size: 12px; white-space: nowrap; }
+.boundary-matrix table { min-width: 680px; width: 100%; border-collapse: collapse; font-size: 14px; }
+.boundary-matrix th { text-align: left; color: var(--muted); font-size: 13.5px; font-weight: 500; }
+.boundary-matrix th, .boundary-matrix td { padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.boundary-matrix tr:last-child td { border-bottom: 0; }
+.scope-pill { display: inline-flex; padding: 2px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 12px; white-space: nowrap; }
 ```
 
 ```html
@@ -284,7 +298,7 @@ questions, not to meet a count; split an unreadable overview into focused views.
   responsibility or detail text. Keep node titles around 15–17px and details
   around 13px at the displayed size; wrap long labels instead of letting them
   escape the node.
-- Preserve the shared Catppuccin Macchiato palette. Use `var(--surface)` and
+- Preserve the shared Latte Ink palette. Use `var(--surface)` and
   `var(--surface-2)` for cards/nodes, `var(--ink)` and `var(--muted)` for text,
   and `var(--line)` or `var(--accent)` for borders and arrows. Use
   `var(--accent-soft)` to distinguish relevant groups or changed nodes. Keep
@@ -323,10 +337,10 @@ change into one left-to-right arrow chain.
 
 ```css
 .diagram { padding: 22px; display: flex; gap: 22px; align-items: stretch; flex-wrap: wrap; }
-.diagram .panel { flex: 1; min-width: 220px; border: 1px dashed var(--line); border-radius: 8px; padding: 14px; }
-.diagram .panel h4 { margin: 0 0 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-.diagram .node { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; font-family: var(--mono); font-size: 12.5px; margin-bottom: 8px; }
-.diagram .node.hot { border-color: var(--accent); background: var(--accent-soft); }
+.diagram .panel { flex: 1; min-width: 220px; background: var(--bg); border-radius: 10px; padding: 18px; }
+.diagram .panel h4 { margin: 0 0 12px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.diagram .node { background: var(--surface-2); border-radius: 8px; padding: 10px 13px; font-size: 14px; margin-bottom: 8px; }
+.diagram .node.hot { background: var(--accent-soft); color: var(--accent); }
 .diagram .connector { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 22px; }
 ```
 
@@ -359,12 +373,13 @@ place for a paragraph.
 
 ```css
 .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
-.summary-card { padding: 14px 16px; border-left: 3px solid var(--line); }
-.summary-card h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-.summary-card p { margin: 0; font-size: 13.5px; color: var(--ink); }
-.summary-card.good { border-left-color: var(--add); }
-.summary-card.warn { border-left-color: var(--warn); }
-.summary-card.bad { border-left-color: var(--del); }
+.summary-card { padding: 18px; }
+.summary-card h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.summary-card p { margin: 0; font-size: 14px; color: var(--muted); }
+.summary-card h3::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--muted); vertical-align: 1px; }
+.summary-card.good h3::before { background: var(--add); }
+.summary-card.warn h3::before { background: var(--warn); }
+.summary-card.bad h3::before { background: var(--del); }
 ```
 
 ```html
@@ -384,7 +399,7 @@ place for a paragraph.
 </div>
 ```
 
-Tone maps to border color: `good` (green) for a clear win, `warn` (amber) for
+Tone maps to the dot beside the heading: `good` (green) for a clear win, `warn` (amber) for
 something to flag, `bad` (red) for a real cost/risk, no class for neutral.
 
 ## Block: callout (`callout`)
@@ -394,12 +409,12 @@ explicit "no open questions" statement. Not a container for ordinary prose —
 if it's not worth the reader's extra attention, it doesn't belong in a callout.
 
 ```css
-.callout { display: flex; gap: 10px; padding: 12px 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
-.callout strong { flex: 0 0 auto; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+.callout { display: flex; gap: 10px; padding: 14px 18px; border-radius: var(--radius); background: var(--surface); }
+.callout strong { flex: 0 0 auto; font-size: 13.5px; font-weight: 600; }
 .callout p { margin: 0; font-size: 13.5px; color: var(--ink); }
-.callout.good { border-color: var(--add); } .callout.good strong { color: var(--add); }
-.callout.warn { border-color: var(--warn); } .callout.warn strong { color: var(--warn); }
-.callout.bad { border-color: var(--del); } .callout.bad strong { color: var(--del); }
+.callout.good { background: var(--add-bg); } .callout.good strong { color: var(--add); }
+.callout.warn { background: var(--warn-bg); } .callout.warn strong { color: var(--warn); }
+.callout.bad { background: var(--del-bg); } .callout.bad strong { color: var(--del); }
 ```
 
 ```html
@@ -416,12 +431,12 @@ options side by side, each with pros/cons, one marked recommended.
 
 ```css
 .options-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0; }
-.option-card { padding: 14px 16px; }
+.option-card { padding: 18px; }
 .option-card.recommended { border-color: var(--accent); }
-.option-card h3 { margin: 0 0 8px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
-.option-card ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; }
-.option-card .pros li { color: var(--add); }
-.option-card .cons li { color: var(--del); }
+.option-card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.option-card ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
+.option-card .pros li::marker { color: var(--add); }
+.option-card .cons li::marker { color: var(--del); }
 ```
 
 ```html
@@ -448,8 +463,9 @@ Load-bearing assumptions a design depends on, status-flagged so an unverified
 one can't quietly read as an accepted fact.
 
 ```css
-.assumption-list { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
-.assumption-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; }
+.assumption-list { margin: 16px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.assumption-row { display: flex; gap: 10px; align-items: center; padding: 13px 16px; border-top: 1px solid var(--line); }
+.assumption-row:first-child { border-top: 0; }
 .assumption-row p { margin: 0; font-size: 13.5px; }
 .badge.status-verified { color: var(--add); background: var(--add-bg); }
 .badge.status-unverified { color: var(--warn); background: var(--warn-bg); }
@@ -472,19 +488,18 @@ answer, plausible distractors, immediate scoring, and a short rationale shown
 as soon as the reader selects an answer.
 
 ```css
-.quiz { padding: 18px; }
-.quiz fieldset { margin: 0; padding: 16px 0; border: 0; border-top: 1px solid var(--line); }
-.quiz fieldset:first-of-type { padding-top: 0; border-top: 0; }
-.quiz legend { padding: 0 0 10px; color: var(--ink); font-size: 14px; font-weight: 700; }
+.quiz { padding: 24px; }
+.quiz fieldset { margin: 0; padding: 0 0 28px; border: 0; }
+.quiz legend { padding: 0 0 10px; color: var(--ink); font-size: 15px; font-weight: 600; }
 .quiz-options { display: grid; gap: 7px; }
-.quiz-option { display: flex; gap: 9px; align-items: flex-start; padding: 9px 11px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
-.quiz-option:hover { color: var(--ink); background: var(--surface-2); }
+.quiz-option { display: flex; gap: 9px; align-items: flex-start; padding: 11px 14px; border: 1px solid transparent; border-radius: 8px; background: var(--surface-2); color: var(--ink); font-size: 14px; cursor: pointer; }
+.quiz-option:hover { border-color: var(--line); }
 .quiz-option input { margin-top: 2px; accent-color: var(--accent); }
 .quiz-option.correct { color: var(--add); border-color: var(--add); background: var(--add-bg); }
 .quiz-option.incorrect { color: var(--del); border-color: var(--del); background: var(--del-bg); }
 .quiz-feedback { margin: 10px 0 0; color: var(--ink); font-size: 13px; }
 .quiz-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; padding-top: 14px; border-top: 1px solid var(--line); }
-.quiz button { padding: 7px 11px; border: 1px solid var(--accent); border-radius: 5px; background: var(--accent); color: var(--bg); font: 700 12px var(--sans); cursor: pointer; }
+.quiz button { padding: 7px 11px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: var(--bg); font: 600 13px var(--sans); cursor: pointer; }
 .quiz button.quiz-secondary { background: transparent; color: var(--accent); }
 .quiz-score { color: var(--ink); font-size: 13px; font-weight: 700; }
 ```

@@ -5,7 +5,7 @@ review.
 
 ## Self-Contained Contract
 
-- Use the shared Catppuccin Macchiato tokens and components from
+- Use the shared Latte Ink tokens and components from
   `references/structured-blocks.md`, including matching colors for inline SVG
   diagrams. Keep palette changes in the shared tokens rather than inventing
   a theme in each artifact, unless the user requests a different appearance.
