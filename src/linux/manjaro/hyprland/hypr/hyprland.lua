@@ -293,6 +293,13 @@ hl.workspace_rule({
 -- See https://wiki.hyprland.org/Configuring/Window-Rules/ for more
 -- See https://wiki.hyprland.org/Configuring/Workspace-Rules/ for workspace rules
 
+-- Should not open windows as maximize on launch
+hl.window_rule({
+	name = "suppress-maximize-events",
+	match = { class = ".*" },
+	suppress_event = "maximize",
+})
+
 -- Autostart
 hl.on("hyprland.start", function()
 	hl.exec_cmd([[hyprctl dispatch "hl.dsp.focus({ workspace = 1 })"]])
