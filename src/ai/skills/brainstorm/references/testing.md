@@ -40,6 +40,8 @@ name: <short behavior label>
 
 ## Rules
 
+- `given` lists only the values that decide the outcome. The written test uses random values for everything else, as described in `rules/testing.md`.
+- Work that runs once, such as cleaning up old data, gets a `manual check`, not a lasting test. If the result must stay true, record that as an `invariant` and name what enforces it.
 - One entry per behavior. If `why` reads "covers X and also Y", split it.
 - Classify framework behavior, trivial getters, type-enforced wiring, and duplicate coverage as invariants or omit them. Do not create tests for them.
 - A behavior can remain in the contract even when it should not become a test. This keeps design intent visible without manufacturing low-value coverage.

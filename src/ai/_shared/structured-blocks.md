@@ -560,11 +560,17 @@ file at a time, and `Next` walks the same order.
 .walk-path { margin: 2px 0 14px; font: 13px var(--mono); color: var(--muted); overflow-wrap: anywhere; }
 .walk .walk-next { display: block; margin: 16px 0 0 auto; padding: 7px 14px; background: var(--surface-2); font-weight: 500; }
 .lines { max-height: 440px; overflow: auto; padding: 6px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: 13px/1.7 var(--mono); }
-.lines div { display: grid; grid-template-columns: 44px 20px minmax(0, 1fr); white-space: pre-wrap; overflow-wrap: anywhere; }
+.lines div { display: grid; grid-template-columns: 44px 20px minmax(0, 1fr) auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 .lines i { padding-right: 10px; font-style: normal; text-align: right; color: var(--muted); }
 .lines b { font-weight: 400; text-align: center; }
 .lines .add { background: var(--add-bg); } .lines .add b { color: var(--add); }
 .lines .del { background: var(--del-bg); } .lines .del b { color: var(--del); }
+.mark { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font: 600 12px/1 var(--sans); }
+.fixes .mark { background: var(--surface-2); color: var(--muted); }
+.lines .mark { margin: 1px 8px; }
+.causes { list-style: none; margin: 0 0 12px; padding: 0; }
+.causes li { display: flex; gap: 10px; align-items: flex-start; padding: 3px 0; }
+.causes .mark { margin-top: 2px; }
 .lines .gap { display: block; padding: 2px 24px; background: var(--surface-2); color: var(--muted); }
 @media (max-width: 820px) { .walk { grid-template-columns: minmax(0, 1fr); } .walk-nav { border-right: 0; border-bottom: 1px solid var(--line); } .walk article { padding: 18px 16px; } }
 ```
@@ -604,7 +610,9 @@ showFile(document.querySelector(".walk-nav button").dataset.file);
 
 A file's entry opens with `.walk-point`, the one thing to take away, then
 `.then-now` shows the difference, and `.walk-cause` names the code responsible just
-above the `.lines`. Put real values, output, or a small rendering in
+above the `.lines`. When a file has several separate causes, list them in `.causes`
+with a numbered `.mark` each, and put the same number at the end of the lines it
+explains: `<span class="mark">1</span>`. Put real values, output, or a small rendering in
 it. For several values, use a `.then-now-table`.
 
 ```css
@@ -635,7 +643,7 @@ returns to the file in the walkthrough, and the proposed change as `.lines`.
 
 ```html
 <div class="fixes"><section class="card panel-list"><h3>Nits</h3><ul class="tree">
-  <li><details class="leaf"><summary>The $50 limit is written in two places</summary>
+  <li><details class="leaf"><summary><span class="mark">1</span>The $50 limit is written in two places</summary>
     <dl><div><dt>Why</dt><dd>…</dd></div><div><dt>Where</dt><dd><button class="fix-where" data-file="shipping">shipping.ts:7</button></dd></div></dl>
     <div class="lines">…</div>
   </details></li>

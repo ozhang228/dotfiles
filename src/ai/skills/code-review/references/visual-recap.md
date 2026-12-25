@@ -53,8 +53,10 @@ rules in `references/structured-blocks.md` for the questions.
     a term the first time it is needed. Leave this out when the point says it all.
   - What causes it: the exact names or lines responsible for the difference, and
     what they do, in one or two sentences directly above the diff ("`total > 50`
-    became `total >= 50`, so $50 itself now counts"). For logic, follow one input through the lines that now treat it
-    differently.
+    became `total >= 50`, so $50 itself now counts"). For logic, follow one
+    input through the lines that now treat it differently. When a file has several
+    separate causes, number them and put the same number on the lines each one
+    explains, so every changed line belongs to a point.
   - The diff, taken mechanically from the real change. For a long file, show the
     lines that matter and say how many were left out.
 - **End each group with a `check`** as its own entry in the walkthrough, so `Next`
@@ -69,14 +71,15 @@ rules in `references/structured-blocks.md` for the questions.
 - Categories, in this order: Bugs, Testing, Performance, Simplification, Nits.
   Show only categories that have findings. With no findings at all, say so in one
   sentence.
+- Number the fixes in one sequence across all categories, so Oscar can say "do 2
+  and 4". Use the same numbers in `review.md`.
 - The title says what is wrong or what to do, in plain words.
 - Opening a fix shows `Why` (the concrete consequence), `Where` (`file:line`,
   linked to that file in the walkthrough when it is there), and the proposed change as removed and
   added lines. A finding that needs an answer shows the question instead.
 - Say when a proposed change relies on something that does not exist yet.
 - A bug's `Why` includes the input that triggers it and what happens.
-- Use the same finding ids in `review.md`, and do not leave a finding out of either
-  file.
+- Do not leave a finding out of either file.
 
 ## Building the page
 

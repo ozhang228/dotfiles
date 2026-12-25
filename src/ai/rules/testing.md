@@ -22,6 +22,22 @@ For most features, a test suite's secondary job is documentation: someone unfami
 
 A test must make sense read top to bottom: every input that determines the asserted value (props, builder overrides, the current time, fixture fields) is set in the test body. Render-helper defaults, builder defaults, and `beforeEach` setup may only supply inputs the assertion doesn't depend on. If the expected literal mentions a value, the reader should see where that value came from without leaving the test.
 
+Use random values for every input the assertion does not depend on, and literals only for the ones it does. The literals then show the reader what matters, and each run checks that nothing else does.
+
+```ts
+it("ships free from $50", () => {
+  const cart = makeCart({ total: 50 }); // customer, item names, and address are random
+  expect(shippingCost(cart)).toBe(0);
+});
+```
+
+- Put the random values in builder defaults, so a test passes only what matters. A test that passes by luck with a fixed default will then fail.
+- Keep random values valid and realistic: any name, but not an empty one if the type forbids it. If a value could change the result, it is not irrelevant, so set it in the test. Boundaries and special cases get their own named tests with literals.
+- When a rule covers a whole range, also draw the relevant input from that range if the expected result stays a known literal, such as any total from 50 up costing 0 to ship. Never compute the expected value with the logic under test.
+- Make failures repeatable: draw from one seeded generator, use a new seed each run, and print the seed on failure. Use the repository's existing property-testing or fake-data library, or a small seeded helper when it has none.
+- Treat a failure that appears on only some seeds as a real finding. Work out which value mattered, then fix the code or pin that value. Do not rerun until it passes.
+- Use fixed values where output is compared as a whole, such as snapshots and screenshots.
+
 Make each test's dependencies explicit at the call site. Create the subject, fakes, and test data by calling plain helper functions in the test body (`make_client()`, `renderButton(...)`), not by having the test framework inject them by parameter name or set them up in hidden hooks. Shared hooks and setup files are only for environment resets no assertion depends on, such as unmounting, restoring timers, or clearing registered mock handlers.
 
 Prefer realistic user interactions and their observable consequences. For UI behavior, use the testing library's user interaction helpers and assert the visible or behavioral side effect, rather than dispatching a synthetic event and inspecting an implementation detail such as `defaultPrevented`. Dispatch events directly only when the event itself is the public behavior and no user-visible consequence can express the contract.
