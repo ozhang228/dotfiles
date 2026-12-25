@@ -10,7 +10,7 @@ authoring any block; do not improvise diff, endpoint, or summary markup.
 **Why plain HTML here.** The output is a static file opened directly in a
 browser, with no build step or external dependency. Every block below is
 plain HTML + CSS, with vanilla JS only where interactivity earns its keep
-(`<details>` disclosure and quiz scoring). No client-side diffing or component
+(`<details>` disclosure and quick checks). No client-side diffing or component
 library needed.
 
 **Copy the CSS once per artifact.** Paste the full token + component CSS
@@ -18,11 +18,10 @@ below into the artifact's own `<style>` tag. Do not link it externally, do
 not partially copy classes — an artifact missing a class it references is a
 broken artifact. Fill in real content; never ship the example values.
 
-**Not every skill uses every block.** `code-review` reaches for `diff`,
-`annotated-code`, `section-nav`, `api-endpoint`, `columns`, `boundary-matrix`,
-`diagram`, and `quiz`. `brainstorm` reaches for `summary-card`, `callout`,
-`options-compare`, `assumption-list`, `api-endpoint`, `columns`, and
-`boundary-matrix`, plus `quiz`. Each skill's own reference file says which
+**Not every skill uses every block.** `code-review` builds its page from
+`walkthrough`, `behavior-tree`, and `fixes`, adding `api-endpoint`, `columns`, or
+`boundary-matrix` inside a file's entry when they fit. `brainstorm` builds its plan
+page from `behavior-tree`. Both put a `check` after each part. Each skill's own reference file says which
 subset applies there — this file is the full shared vocabulary, not a
 per-skill checklist.
 
@@ -373,6 +372,7 @@ place for a paragraph.
 
 ```css
 .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+.summary-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(max(220px, 40%), 1fr)); }
 .summary-card { padding: 18px; }
 .summary-card h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
 .summary-card p { margin: 0; font-size: 14px; color: var(--muted); }
@@ -479,147 +479,216 @@ one can't quietly read as an accepted fact.
 </div>
 ```
 
-## Block: check your understanding (`quiz`)
+## Block: behavior tree (`behavior-tree`)
 
-The final section of a visual artifact. Use 3–5 multiple-choice questions to
-test whether the reader understands the mechanism and its consequences, not
-whether they memorized the document. Each question has exactly one correct
-answer, plausible distractors, immediate scoring, and a short rationale shown
-as soon as the reader selects an answer.
+The body of a brainstorm plan. Each group is a `describe`, each leaf is an `it`,
+and the nesting matches the test file that will be written. A leaf opens in place
+to show its details. The same leaf markup, without groups, lists assumptions,
+invariants, and manual checks.
 
 ```css
-.quiz { padding: 24px; }
-.quiz fieldset { margin: 0; padding: 0 0 28px; border: 0; }
-.quiz legend { padding: 0 0 10px; color: var(--ink); font-size: 15px; font-weight: 600; }
-.quiz-options { display: grid; gap: 7px; }
-.quiz-option { display: flex; gap: 9px; align-items: flex-start; padding: 11px 14px; border: 1px solid transparent; border-radius: 8px; background: var(--surface-2); color: var(--ink); font-size: 14px; cursor: pointer; }
-.quiz-option:hover { border-color: var(--line); }
-.quiz-option input { margin-top: 2px; accent-color: var(--accent); }
-.quiz-option.correct { color: var(--add); border-color: var(--add); background: var(--add-bg); }
-.quiz-option.incorrect { color: var(--del); border-color: var(--del); background: var(--del-bg); }
-.quiz-feedback { margin: 10px 0 0; color: var(--ink); font-size: 13px; }
-.quiz-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; padding-top: 14px; border-top: 1px solid var(--line); }
-.quiz button { padding: 7px 11px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: var(--bg); font: 600 13px var(--sans); cursor: pointer; }
-.quiz button.quiz-secondary { background: transparent; color: var(--accent); }
-.quiz-score { color: var(--ink); font-size: 13px; font-weight: 700; }
+.page-wide { max-width: 1240px; }
+.page-wide > p { max-width: none; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
+.panel-list { padding: 16px; }
+.panel-list > h3 { margin: 0 10px 2px; font-size: 15px; font-weight: 600; }
+.panel-list > p { margin: 0 10px 10px; color: var(--muted); font-size: 13.5px; }
+.tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+.tree ul { margin-left: 15px; padding-left: 8px; border-left: 1px solid var(--line); }
+.tree summary { display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 8px; list-style: none; cursor: pointer; }
+.tree summary::-webkit-details-marker { display: none; }
+.tree summary:hover { background: var(--surface-2); }
+.tree summary:focus { outline: none; }
+.tree summary:focus-visible { box-shadow: inset 0 0 0 1.5px var(--muted); }
+.group > summary { font-weight: 600; }
+.group > summary::before, .leaf > summary::after { content: ""; flex: none; width: 6px; height: 6px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform 0.12s; }
+.group[open] > summary::before, .leaf[open] > summary::after { transform: rotate(45deg); }
+.leaf > summary::after { margin-left: auto; opacity: 0.45; }
+.leaf > summary:hover::after, .leaf[open] > summary::after { opacity: 1; }
+.leaf[open] { display: flow-root; margin: 2px 0 6px; border-radius: 8px; background: var(--surface-2); }
+.leaf[open] > summary { font-weight: 500; }
+.leaf dl { margin: 0; padding: 2px 10px 10px; font-size: 14px; }
+.leaf dl div { display: grid; grid-template-columns: 68px 1fr; gap: 10px; padding: 2px 0; }
+.leaf dt { color: var(--muted); }
+.leaf dd { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .tree summary::before, .tree summary::after { transition: none; } }
 ```
 
 ```html
-<form class="card quiz">
-  <fieldset data-answer="b">
-    <legend>1. What makes the proposed behavior reliable?</legend>
-    <div class="quiz-options">
-      <label class="quiz-option"><input type="radio" name="q1" value="a">A plausible but incorrect mechanism.</label>
-      <p class="quiz-feedback" data-for="a" aria-live="polite" hidden><strong>Not quite.</strong> Explain why this specific mechanism is insufficient, then contrast it with the real mechanism.</p>
-      <label class="quiz-option"><input type="radio" name="q1" value="b">The real load-bearing mechanism from the plan or diff.</label>
-      <p class="quiz-feedback" data-for="b" aria-live="polite" hidden><strong>Correct.</strong> Explain why this mechanism matters and produces the intended behavior.</p>
-      <label class="quiz-option"><input type="radio" name="q1" value="c">A rejected alternative or likely misunderstanding.</label>
-      <p class="quiz-feedback" data-for="c" aria-live="polite" hidden><strong>Not quite.</strong> Explain the misconception in this choice and why the actual mechanism avoids it.</p>
-    </div>
-  </fieldset>
-  <fieldset data-answer="a">
-    <legend>2. Where does the important failure boundary sit?</legend>
-    <div class="quiz-options">
-      <label class="quiz-option"><input type="radio" name="q2" value="a">The actual boundary and its observable consequence.</label>
-      <p class="quiz-feedback" data-for="a" aria-live="polite" hidden><strong>Correct.</strong> Explain what is contained or rejected at this boundary and why that is safe.</p>
-      <label class="quiz-option"><input type="radio" name="q2" value="b">A broader boundary the design deliberately rejected.</label>
-      <p class="quiz-feedback" data-for="b" aria-live="polite" hidden><strong>Not quite.</strong> Explain why this boundary discards or retries more work than necessary.</p>
-      <label class="quiz-option"><input type="radio" name="q2" value="c">There is no failure boundary.</label>
-      <p class="quiz-feedback" data-for="c" aria-live="polite" hidden><strong>Not quite.</strong> Identify the real boundary and the invariant that makes it trustworthy.</p>
-    </div>
-  </fieldset>
-  <fieldset data-answer="c">
-    <legend>3. Which observation proves the change works?</legend>
-    <div class="quiz-options">
-      <label class="quiz-option"><input type="radio" name="q3" value="a">A success-shaped check that does not distinguish old from new behavior.</label>
-      <p class="quiz-feedback" data-for="a" aria-live="polite" hidden><strong>Not quite.</strong> Explain why this check can pass under the broken behavior.</p>
-      <label class="quiz-option"><input type="radio" name="q3" value="b">An implementation detail unrelated to the user-visible contract.</label>
-      <p class="quiz-feedback" data-for="b" aria-live="polite" hidden><strong>Not quite.</strong> Explain why this detail does not prove the intended outcome.</p>
-      <label class="quiz-option"><input type="radio" name="q3" value="c">The concrete result that fails before the change and passes after it.</label>
-      <p class="quiz-feedback" data-for="c" aria-live="polite" hidden><strong>Correct.</strong> Name the discriminating behavior or evidence, not merely a green command.</p>
-    </div>
-  </fieldset>
-  <div class="quiz-actions">
-    <button type="reset" class="quiz-secondary">Reset</button>
-    <output class="quiz-score" aria-live="polite"></output>
+<div class="card panel-list">
+  <ul class="tree">
+    <li><details class="group" open><summary>Shopping cart</summary><ul>
+      <li><details class="group" open><summary>shipping cost</summary><ul>
+        <li><details class="leaf"><summary>is free from $50</summary><dl>
+          <div><dt>Given</dt><dd>The cart holds one $50 lamp</dd></div>
+          <div><dt>When</dt><dd>Checkout opens</dd></div>
+          <div><dt>Then</dt><dd>Shipping shows $0</dd></div>
+          <div><dt>Why</dt><dd>The banner promises free shipping from $50</dd></div>
+        </dl></details></li>
+      </ul></details></li>
+    </ul></details></li>
+  </ul>
+</div>
+```
+
+Use real values in Given and Then. Groups start open and leaves start closed. Put
+top-level groups in separate `.cols` columns of similar height so the page grows
+sideways before it grows down.
+
+## Block: change walkthrough (`walkthrough`)
+
+The understanding half of a code review. The left list starts at the core of the
+change and steps outward through what depends on it. The right side shows one
+file at a time, and `Next` walks the same order.
+
+```css
+.walk { display: grid; grid-template-columns: 340px minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.walk button { font: inherit; color: inherit; text-align: left; background: none; border: 0; border-radius: 8px; cursor: pointer; }
+.walk button:focus-visible, .fix-where:focus-visible { outline: 2px solid var(--muted); outline-offset: -2px; }
+.walk-nav { padding: 16px 12px; border-right: 1px solid var(--line); }
+.walk-nav section { margin-left: calc(var(--step) * 14px); padding-left: 10px; border-left: 2px solid color-mix(in srgb, var(--accent) max(12%, 100% - var(--step) * 28%), var(--line)); }
+.walk-nav section + section { margin-top: 16px; }
+.walk-nav h3 { display: flex; gap: 8px; align-items: baseline; margin: 0 8px 4px; font-size: 14px; font-weight: 600; }
+.walk-nav small { font-size: 13px; font-weight: 400; color: var(--muted); }
+.walk-nav ul { list-style: none; margin: 0; padding: 0; }
+.walk-nav button { display: block; width: 100%; padding: 6px 8px; }
+.walk-nav button:hover, .walk-nav button[aria-current="true"] { background: var(--surface-2); }
+.walk-nav code { display: block; padding: 0; border: 0; background: none; color: var(--ink); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.walk-nav span { font-size: 13px; color: var(--muted); }
+.walk article { padding: 22px 26px; }
+.walk article h3 { margin: 0; font-size: 19px; }
+.walk-path { margin: 2px 0 14px; font: 13px var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.walk .walk-next { display: block; margin: 16px 0 0 auto; padding: 7px 14px; background: var(--surface-2); font-weight: 500; }
+.lines { max-height: 440px; overflow: auto; padding: 6px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: 13px/1.7 var(--mono); }
+.lines div { display: grid; grid-template-columns: 44px 20px minmax(0, 1fr); white-space: pre-wrap; overflow-wrap: anywhere; }
+.lines i { padding-right: 10px; font-style: normal; text-align: right; color: var(--muted); }
+.lines b { font-weight: 400; text-align: center; }
+.lines .add { background: var(--add-bg); } .lines .add b { color: var(--add); }
+.lines .del { background: var(--del-bg); } .lines .del b { color: var(--del); }
+.lines .gap { display: block; padding: 2px 24px; background: var(--surface-2); color: var(--muted); }
+@media (max-width: 820px) { .walk { grid-template-columns: minmax(0, 1fr); } .walk-nav { border-right: 0; border-bottom: 1px solid var(--line); } .walk article { padding: 18px 16px; } }
+```
+
+```html
+<div class="walk">
+  <nav class="walk-nav" aria-label="Changed files">
+    <section style="--step:0"><h3>Core <small>Start here</small></h3><ul>
+      <li><button data-file="shipping"><code>shipping.ts</code><span>The shipping price</span></button></li>
+    </ul></section>
+  </nav>
+  <div>
+    <article id="shipping" hidden>
+      <h3>shipping.ts</h3><p class="walk-path">src/cart/shipping.ts</p>
+      <p class="walk-point">A cart of exactly $50 now ships free.</p>
+      <p>The banner already said “free from $50”, so customers at exactly $50 were charged by mistake.</p>
+      <div class="then-now"><div><h4>Before</h4><p>$50 cart: $5 shipping</p></div><div><h4>Now</h4><p>$50 cart: $0 shipping</p></div></div>
+      <p class="walk-cause"><strong>What causes it:</strong> <code>&gt;</code> became <code>&gt;=</code>, so $50 itself now counts.</p>
+      <div class="lines"><div class="del"><i>7</i><b>-</b><span>return total &gt; 50 ? 0 : 5;</span></div><div class="add"><i>7</i><b>+</b><span>return total &gt;= 50 ? 0 : 5;</span></div></div>
+      <button class="walk-next" data-file="checkout">Next: checkout.ts</button>
+    </article>
   </div>
-</form>
+</div>
 ```
 
-Place this script once before `</body>`. It supports every `.quiz` form in the
-artifact without ids or dependencies.
+```js
+function showFile(id) {
+  for (const a of document.querySelectorAll(".walk article")) a.hidden = a.id !== id;
+  for (const b of document.querySelectorAll(".walk-nav button")) b.setAttribute("aria-current", b.dataset.file === id);
+}
+for (const b of document.querySelectorAll("button[data-file]")) b.onclick = () => {
+  showFile(b.dataset.file);
+  if (!b.closest(".walk-nav") || innerWidth <= 820) document.getElementById(b.dataset.file).scrollIntoView({ block: "nearest" });
+};
+showFile(document.querySelector(".walk-nav button").dataset.file);
+```
+
+A file's entry opens with `.walk-point`, the one thing to take away, then
+`.then-now` shows the difference, and `.walk-cause` names the code responsible just
+above the `.lines`. Put real values, output, or a small rendering in
+it. For several values, use a `.then-now-table`.
+
+```css
+.walk-point { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+.walk article > p { max-width: 75ch; }
+.walk article > .walk-cause { max-width: none; margin: 18px 0 8px; }
+.then-now { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin: 16px 0; }
+.then-now > div { padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; }
+.then-now h4 { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 500; }
+.then-now p { margin: 0; }
+.then-now-table { width: 100%; margin: 16px 0; border-collapse: collapse; font-size: 14.5px; }
+.then-now-table th { color: var(--muted); font-size: 13px; font-weight: 500; }
+.then-now-table th, .then-now-table td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); text-align: left; }
+```
+
+## Block: fixes (`fixes`)
+
+The second half of a code review: one `.panel-list` card per category, holding
+`leaf` rows from `behavior-tree`. An open row gives the reason, a button that
+returns to the file in the walkthrough, and the proposed change as `.lines`.
+
+```css
+.fixes { display: grid; gap: 16px; }
+.fixes .leaf dl { padding-bottom: 6px; }
+.fixes .leaf .lines { margin: 4px 10px 12px; }
+.fix-where { padding: 0; border: 0; background: none; color: var(--accent); font: 13px var(--mono); cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+```
 
 ```html
-<script>
-function updateQuizScore(quiz) {
-  const questions = [...quiz.querySelectorAll("fieldset[data-answer]")];
-  const answered = questions.filter((question) => question.querySelector("input:checked"));
-  const correct = answered.filter(
-    (question) => question.querySelector("input:checked").value === question.dataset.answer,
-  );
-  quiz.querySelector(".quiz-score").textContent =
-    `${correct.length} correct · ${answered.length} of ${questions.length} answered`;
-}
-
-function answerQuestion(event) {
-  const input = event.target.closest("input[type=radio]");
-  if (!input) return;
-
-  const question = input.closest("fieldset[data-answer]");
-  for (const option of question.querySelectorAll(".quiz-option")) {
-    const optionInput = option.querySelector("input");
-    option.classList.toggle(
-      "correct",
-      optionInput.checked && optionInput.value === question.dataset.answer,
-    );
-    option.classList.toggle(
-      "incorrect",
-      optionInput.checked && optionInput.value !== question.dataset.answer,
-    );
-  }
-  for (const feedback of question.querySelectorAll(".quiz-feedback")) {
-    feedback.hidden = feedback.dataset.for !== input.value;
-  }
-  updateQuizScore(input.closest(".quiz"));
-}
-
-function resetQuiz(event) {
-  const quiz = event.currentTarget;
-  for (const option of quiz.querySelectorAll(".quiz-option")) {
-    option.classList.remove("correct", "incorrect");
-  }
-  for (const feedback of quiz.querySelectorAll(".quiz-feedback")) {
-    feedback.hidden = true;
-  }
-  quiz.querySelector(".quiz-score").textContent = "";
-}
-
-function preventQuizSubmit(event) {
-  event.preventDefault();
-}
-
-for (const quiz of document.querySelectorAll(".quiz")) {
-  quiz.addEventListener("change", answerQuestion);
-  quiz.addEventListener("reset", resetQuiz);
-  quiz.addEventListener("submit", preventQuizSubmit);
-}
-</script>
+<div class="fixes"><section class="card panel-list"><h3>Nits</h3><ul class="tree">
+  <li><details class="leaf"><summary>The $50 limit is written in two places</summary>
+    <dl><div><dt>Why</dt><dd>…</dd></div><div><dt>Where</dt><dd><button class="fix-where" data-file="shipping">shipping.ts:7</button></dd></div></dl>
+    <div class="lines">…</div>
+  </details></li>
+</ul></section></div>
 ```
 
-Question quality rules:
+## Block: quick check (`check`)
 
-- Test core intuition, mechanism, tradeoffs, boundaries, and evidence. Never
-  test file names, line numbers, commit hashes, diff counts, or other trivia.
-- Write distractors from the old behavior, a rejected alternative, or a likely
-  misunderstanding. Obviously absurd answers do not test understanding.
-- Keep exactly one defensible correct answer. If two options could be right
-  under different assumptions, fix the question or state the assumption.
-- Write targeted feedback for every choice. A correct choice explains why it
-  is right. Each distractor explains why that specific choice is wrong and
-  contrasts it with the correct mechanism or outcome. Show only the selected
-  choice's feedback, and replace it immediately when the selection changes.
-- Use 3 questions for a narrow artifact and up to 5 only when each additional
-  question tests a distinct, load-bearing concept.
+One question straight after the part it covers, so a misunderstanding surfaces
+before the next part builds on it. Never collect checks at the end of a page.
+
+Write a question that can only be answered by understanding:
+
+- Give a new, concrete situation and ask what happens: "You change X to Y. What
+  does the user see?" Do not ask what the page just said, or for names, counts, or
+  file locations.
+- Build each wrong choice from a mistake someone could really make, such as how it
+  worked before the change. Make the choices similar in length and tone.
+- Two or three choices, exactly one correct. Vary where the correct one sits.
+- `data-why` explains the cause in one or two sentences. For a wrong choice, say
+  what that belief misses. The reader can then try again.
+
+```css
+.check { margin: 16px 0 0; padding: 16px 18px; border-radius: 10px; background: var(--accent-soft); }
+.check h4 { margin: 0 0 4px; color: var(--accent); font-size: 13px; font-weight: 600; }
+.check > p { margin: 0 0 10px; font-weight: 500; }
+.check button { display: block; width: 100%; margin-top: 6px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: 14.5px var(--sans); text-align: left; cursor: pointer; }
+.check button:hover { border-color: var(--muted); }
+.check button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.check button.right { border-color: var(--add); background: var(--add-bg); }
+.check button.wrong { border-color: var(--del); background: var(--del-bg); }
+.check .check-why { margin: 10px 0 0; font-size: 14.5px; font-weight: 400; }
+```
+
+```html
+<section class="check">
+  <h4>Quick check</h4>
+  <p>A cart holds $55 of items, and a coupon takes off $10. What does shipping cost?</p>
+  <button data-why="The coupon comes off first. That leaves $45, which is under the limit.">Nothing, since the items cost over $50</button>
+  <button data-right data-why="Shipping looks at the total after the coupon, which is $45.">The usual $5, since the total is under $50</button>
+  <p class="check-why" aria-live="polite" hidden></p>
+</section>
+```
+
+```js
+for (const b of document.querySelectorAll(".check button")) b.onclick = () => {
+  const check = b.closest(".check"), right = "right" in b.dataset, why = check.querySelector(".check-why");
+  for (const other of check.querySelectorAll("button")) other.classList.remove("right", "wrong");
+  b.classList.add(right ? "right" : "wrong");
+  why.textContent = (right ? "Yes. " : "Not quite. ") + b.dataset.why;
+  why.hidden = false;
+};
+```
 
 ## Grounding rule
 
@@ -645,5 +714,8 @@ block: a reader who trusts it may skip the exact thing it got wrong.
 | Non-negotiable constraint or unresolved risk | `callout` |
 | 3+ real alternatives before committing to an approach | `options-compare` |
 | Load-bearing assumptions the design depends on | `assumption-list` |
-| Final conceptual understanding check | `quiz` with 3–5 scored questions and answer rationales |
+| How a change spreads from its core, file by file | `walkthrough` |
+| Review findings, grouped by category | `fixes` |
+| Planned behaviors, assumptions, invariants, and manual checks | `behavior-tree`, nested like the test file |
+| Whether a part was understood, straight after that part | `check` |
 | Rendered UI / interaction change | describe the before/after in prose, or `columns` when the states summarize as fields |

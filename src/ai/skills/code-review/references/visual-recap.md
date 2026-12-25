@@ -1,220 +1,107 @@
 # Local Visual Recap Authoring
 
-Use this reference when authoring the local visual recap artifact for code
-review.
+Use this reference when authoring the review page for the code-review skill.
 
-## Self-Contained Contract
+A review produces two files with different readers:
 
-- Use the shared Latte Ink tokens and components from
-  `references/structured-blocks.md`, including matching colors for inline SVG
-  diagrams. Keep palette changes in the shared tokens rather than inventing
-  a theme in each artifact, unless the user requests a different appearance.
+- `index.html` is for Oscar. It explains the change, then lists the fixes.
+- `review.md` is for the agent that applies the fixes. It holds every finding in
+  full, in the format given in `SKILL.md`.
 
-- Keep recap content local. Read diff, stat, and source context from local
-  files and shell commands only.
-- Do not install packages, execute remote packages, fetch a remote schema,
-  publish recap content, or depend on any external server.
-- Use `./tmp/review-<branch-name>-recap/` for scratch artifacts. Use
-  `plans/<slug>/` only when the user explicitly wants the artifact checked in.
-- The recap directory contains `index.html` as the primary review UI and
-  `review.md` as the source-of-truth text fallback. Optional assets must live
-  inside the same folder.
-- The HTML must be self-contained: inline CSS, no external CDN, no remote
-  fonts, no remote scripts, and no runtime dependency outside a browser
-  opening the file.
-- Feedback comes through chat or file edits. When the user references a recap
-  item, update code and local review files directly.
+Both live in `./tmp/review-<branch-name>-recap/`. Use `plans/<slug>/` only when
+Oscar explicitly wants the review checked in.
 
-## Required file map
+## Page structure
 
-Every HTML review includes a diagram authored directly as inline SVG.
-Place it near the opening explanation so the reader can orient themselves
-before reading individual files. Label nodes with real file paths and the
-important symbol or responsibility; label arrows to distinguish calls, data
-flow, and schema dependencies. Use labeled groups or lanes to show ownership
-or process boundaries. Ground every relationship in the current source.
+Use exactly these sections, in this order:
 
-The inline SVG in `index.html` is the editable source, so the HTML works
-without a diagram renderer, JavaScript, or a network connection. Describe the
-same nodes and relationships in the Markdown fallback.
-When there is a reading tour, number its stops and diagram nodes consistently
-and link nodes to the corresponding in-page explanations. Explain how to use
-the diagram and tour. Check label legibility, links, and narrow-screen behavior
-in a browser. If browser verification is unavailable, report that boundary.
+1. **Summary.** Two to four sentences: what changed, whether the approach is
+   sound, and the most important thing to fix, or that there is nothing to fix.
+2. **Understanding the change.** One sentence saying where to start, then a
+   `walkthrough` block.
+3. **Fixes.** A `fixes` block with one section per category.
 
-## Explain behavior with diagrams
+Do not add a separate file map or a modeling section. Add a diagram only
+when Oscar asks for one, or beside a file whose behavior cannot be understood
+without it, such as a state machine or a concurrent flow. Follow the `check`
+rules in `references/structured-blocks.md` for the questions.
 
-Assume the reader has no prior repository or domain context. Explain the
-existing system and the concrete problem before the new mechanism. Mark
-existing behavior, changed behavior, and proposed behavior distinctly.
+## Understanding the change
 
-Use inline SVG beyond the file map whenever a visual makes the explanation
-clearer: before/after paths, caller-to-internal translations, required inputs,
-dependent calculations, state transitions, or success and failure paths.
-Place each diagram beside the explanation it supports and give its takeaway
-in a sentence. Split crowded diagrams by concept rather than forcing every
-relationship into one map. Follow the shared HTML/SVG rendering and validation
-guidance in `references/structured-blocks.md`.
+- **Find the core first.** It is the smallest piece that everything else in the
+  change exists to support: usually a type, function, schema, or rule. It is often
+  not the largest diff. If a change has two unrelated cores, say so in the summary
+  and recommend splitting it.
+- **Step outward by dependency.** Group files by distance from the core: what uses
+  it directly, then what uses those. Name each group after what it is, such as "Checkout page". Use
+  two to five groups.
+- **Never put tests here**, including test helpers, stories, fixtures, and checks
+  about them. The behaviors were settled during `brainstorm`; this section shows the
+  code that causes them. Problems with tests belong in Fixes.
+- **Leave out files unrelated to the change.** They appear only in Fixes, under
+  Simplification, as something to take out.
+- **Include every other changed file**, including deleted ones. Files that changed the
+  same mechanical way may share one entry that lists them.
+- **Say what changed, not what the file is.** Oscar should leave each file able to
+  say what it was like before, what it is like now, and why. Give each file:
+  - One sentence with the point: the single thing to take away, stated as an effect
+    ("A cart of exactly $50 now ships free"), not a description ("Calculates
+    shipping").
+  - Before and now, side by side, in terms someone could observe: real values, real
+    output, or a small rendering of the interface. Not a paraphrase of the code.
+  - One or two sentences on why it was changed or what it causes elsewhere. Explain
+    a term the first time it is needed. Leave this out when the point says it all.
+  - What causes it: the exact names or lines responsible for the difference, and
+    what they do, in one or two sentences directly above the diff ("`total > 50`
+    became `total >= 50`, so $50 itself now counts"). For logic, follow one input through the lines that now treat it
+    differently.
+  - The diff, taken mechanically from the real change. For a long file, show the
+    lines that matter and say how many were left out.
+- **End each group with a `check`** as its own entry in the walkthrough, so `Next`
+  leads into it. It asks Oscar to use what that group just showed.
+- Before finishing, reread each entry as someone who has never opened the project.
+  If the honest reaction is "so what?", rewrite it.
+- Read in order, the entries should tell one story. Each should need only what came
+  before it.
 
-## Structured blocks, not text-on-a-page
+## Fixes
 
-`index.html` is not prose poured into HTML — it's built from the component
-library in `references/structured-blocks.md` (shared with `brainstorm` -
-that file is the single canonical copy). Read that file in full before
-authoring `index.html`; do not hand-roll a diff view or API-endpoint card
-from memory. It defines the token CSS, the split-diff component (real line
-numbers, before/after, annotation markers), annotated code, API-endpoint
-cards, before/after columns, two-panel diagrams, and the final scored `quiz`,
-all plain HTML/CSS with a little vanilla JS and no build step. Copy the CSS
-into `index.html`'s own `<style>` tag once.
+- Categories, in this order: Bugs, Testing, Performance, Simplification, Nits.
+  Show only categories that have findings. With no findings at all, say so in one
+  sentence.
+- The title says what is wrong or what to do, in plain words.
+- Opening a fix shows `Why` (the concrete consequence), `Where` (`file:line`,
+  linked to that file in the walkthrough when it is there), and the proposed change as removed and
+  added lines. A finding that needs an answer shows the question instead.
+- Say when a proposed change relies on something that does not exist yet.
+- A bug's `Why` includes the input that triggers it and what happens.
+- Use the same finding ids in `review.md`, and do not leave a finding out of either
+  file.
 
-## Diff → Block Mapping
+## Building the page
 
-Map each kind of change to the block that carries it, derived **mechanically**
-from the actual diff — never invented, rounded, or approximated. Full block
-definitions and the choice table are in `references/structured-blocks.md`;
-the short version:
+- Build from `references/structured-blocks.md`: the tokens, base styles, and the
+  `walkthrough`, `check`, `behavior-tree`, and `fixes` blocks. Copy only the CSS and script
+  the page uses. Use `.page-wide`.
+- `api-endpoint`, `columns`, and `boundary-matrix` may appear inside a file's entry
+  when the change is to an API, a data shape, or failure handling.
+- Keep the page self-contained: no packages, remote scripts, fonts, or published
+  content. Read diffs and source from local files and commands only.
+- Mark anything inferred rather than read from the code. Replace credentials with
+  obvious placeholders (`sk-•••`).
 
-- **Schema/migration change** → `diff` block on the migration file itself;
-  there's no dedicated schema-card block.
-- **API/action/route change** → `api-endpoint` card with the method, path,
-  and real request/response JSON. Flag changed params with a `badge` +
-  `.was` + arrow, same pattern as other change flags in this library.
-- **Any meaningful code hunk** → `diff` block, split (side-by-side), with a
-  one-line `summary` and a few `note-marker` annotations on the load-bearing
-  lines. Never leave a diff unlabeled.
-- **Brand-new file / substantial new block** → `annotated-code` instead of a
-  one-sided diff.
-- **Structured before/after** (schema/contract shape) → `columns`, not two
-  stacked cards.
-- **Architecture or data-flow shift** → the required inline SVG file map, with
-  labeled groups for ownership/process boundaries or before/after states.
-- **Different failure handling scopes** → `boundary-matrix`, with one row per
-  failure naming the handling scope and why partial recovery is safe.
-- **Final understanding check** → `quiz`, with 3–5 scored questions and answer
-  rationales.
-- **Rendered UI/interaction change** → describe the before/after in prose, or
-  use `columns` for a structured before/after when the states are simple
-  enough to summarize as fields, not a `diagram`.
-
-## Folder Shape
-
-```text
-<plan-dir>/
-  index.html
-  review.md
-  assets/       # optional local images or generated files
-```
-
-## Canonical Shape And Budgets
-
-A recap reads like a review someone walks through, not a section checklist.
-No decorative title or category-tag header — open straight into the first
-part. Keep three questions distinct throughout the explanation: **Intent:**
-what outcome or constraint motivated the PR? **Why this implementation:** why
-does this design fit better than the closest alternative? **What happens:**
-how does a representative input travel through the success and relevant
-failure paths to an observable result? Four parts, top to bottom:
-
-1. **Understanding the PR.** This is the core of the recap, not a short preface.
-   Build the reader's intuition in causal order:
-   - Open with a one-minute summary of before, after, scope, and the essential
-     behavior. The essential behavior must connect mechanism to outcome.
-   - Introduce the background concepts, consumers, and system boundaries
-     needed to understand the diff without assuming prior project knowledge.
-   - Walk through the smallest concrete scenario showing the old failure or
-     unmet need and why it matters. Distinguish existing interfaces from the
-     PR's additions before explaining how they connect.
-   - State the core intuition in one memorable idea, then trace a representative
-     input through the end-to-end flow to its observable result.
-   - Walk through the implementation by behavioral stage and ownership. When a
-     small central algorithm produces a broad diff, explain which typed,
-     process, persistence, or error-reporting boundaries force the supporting
-     changes.
-   - Explain why the strongest verification would fail under the broken
-     implementation, not just which command passed.
-
-   Omit beats that have nothing useful to say, and combine adjacent beats when
-   that reads better. Name the durable unit of work, success, failure/retry,
-   and ordering when those concepts matter. Embed a focused diff, model, API,
-   or diagram only where it advances that explanation; organize around
-   concepts and behavior, not files.
-2. **Modeling.** The deeper why: the confirmed architecture verdict from
-   Phase 2, plus `api-endpoint` blocks (and a `diff` on any migration file)
-   wherever the PR touches schema or contracts, explaining the design
-   choices and whether they hold
-   up. Add a `boundary-matrix` when failures are handled at different scopes;
-   partial recovery is valid only while identity, ordering, or transaction
-   state remains trustworthy.
-3. **The review.** Group findings as Bugs / Testing / Performance /
-   Simplification / Nits with stable ids, per the Output Format in `SKILL.md`.
-   Include the minimum local code context each finding needs. Do not add
-   separate Changed Files or Key Changes sections; a path list does not explain
-   the change, and detached hunks lack the intuition needed to interpret them.
-4. **Check your understanding.** Always finish with a `quiz`. Ask 3–5
-   questions covering the PR's intent, its core mechanism, an important
-   modeling or design choice, what actually happens, and the critical review
-   risk or strongest test evidence. When broad supporting changes are
-   important to the explanation, include why they are necessary. Do not test
-   diff trivia.
-
-For a recap with more than five substantial sections, add a compact anchor
-navigation strip after the opening thesis and include the Quiz anchor. Skip
-navigation when the whole page already fits a short linear read.
-
-When a non-obvious test carries an important claim, explain its causal oracle:
-the broken implementation that would make it fail, deadlock, or time out. A
-test name and assertion summary alone do not explain why the evidence is strong.
-
-Budgets that keep the recap reviewable:
-
-- Keep each diff/annotated-code excerpt focused — prefer under ~150 lines per
-  tab; summarize or link the rest of a long file instead of dumping it.
-- Number markers only on lines with something non-obvious to say — a few
-  high-signal notes per file, not one per line.
-
-Skip a visual recap entirely for a genuinely tiny diff that reviews faster as
-plain text (see `SKILL.md` for the review-comment findings, which still apply
-regardless of recap size).
-
-## Grounding And Redaction
-
-Structured blocks are only useful if derived from the actual changed lines.
-Use real paths, fields, methods, payload shapes, and before/after text. Mark
-anything inferred (not extracted) as inferred in prose. Redact secrets or
-credential-looking values before copying snippets, diffs, examples, or prose
-into the recap — obviously fake placeholders only (`sk-•••`), never the real
-value.
-
-## Markdown Fallback
-
-`review.md` carries the same source content in plain Markdown for the agent
-and for easy regeneration — the structured findings (Bugs/Testing/etc.) plus
-a plain-text rendering of the key diffs. It should keep the same stable ids
-used in `index.html`. Include every quiz question, its choices, the correct
-answer, and targeted feedback for every choice.
+Skip the page for a tiny diff that reads faster as plain text.
 
 ## Validation
 
-Before handoff:
-
-- Confirm `index.html` and `review.md` exist.
-- Confirm the required diagram is editable inline SVG in the HTML, its
-  relationships match the current code, and its Markdown explanation agrees.
-- Read the generated files enough to catch placeholders, stale claims,
-  contradictions, broken anchors, or missing expected sections.
-- Open `index.html` mentally against `references/structured-blocks.md`'s
-  component definitions — every class referenced must be defined in the
-  page's own `<style>` tag (no partial copy-paste of the token CSS).
-- Confirm the final section is a 3–5 question quiz, every question has exactly
-  one correct answer, selecting an answer immediately shows that question's
-  choice-specific feedback, changing the answer clears the previous state, and
-  Reset works without errors.
-- Confirm the questions test the mechanism and consequences rather than file
-  names, line numbers, hashes, diff counts, or other recall trivia.
-- Run repo-native checks only when they already exist locally. Do not install
-  validators.
-- Serve the recap directory with an already-available local static server
-  (e.g. `python3 -m http.server`) and report the browser URL. If serving
-  fails, report the failure and still provide the direct file path.
-- Report the folder path and direct `index.html` path.
+- `index.html` and `review.md` exist and agree, with no placeholders.
+- Every changed file appears in the walkthrough, except tests and unrelated files.
+  Every group ends in a check with exactly one correct choice.
+- Every unrelated file has a fix.
+- `review.md` names the changed test files, so none go unmentioned.
+- Every class used is defined in the page's own `<style>`.
+- In a browser, every file opens, `Next` reaches the last file, each fix links to
+  its file if the walkthrough has it, and nothing overflows on a narrow screen. If no browser is available,
+  report that.
+- Serve the folder with an already-available static server bound to `0.0.0.0`, and
+  report the URL and the file path.
