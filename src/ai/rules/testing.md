@@ -22,6 +22,13 @@ For most features, a test suite's secondary job is documentation: someone unfami
 
 A test must make sense read top to bottom: every input that determines the asserted value (props, builder overrides, the current time, fixture fields) is set in the test body. Render-helper defaults, builder defaults, and `beforeEach` setup may only supply inputs the assertion doesn't depend on. If the expected literal mentions a value, the reader should see where that value came from without leaving the test.
 
+Test the general behavior, not the situation that prompted it. Someone who never saw the bug report, the current data, or the conversation should understand why the test exists. Do not copy real records, names, dates, or row counts into a test, and do not name a test after an incident.
+
+- Too specific: "Maria's March order of $53.20 ships free".
+- General: "ships free from $50".
+
+For a bug fix, find the rule that was broken and test that, using the simplest input that breaks it. If a test only makes sense for data that exists today, it is a one-time check, not a test. Checking names and assumptions against real data is still right; copying that data into the test is not.
+
 Use random values for every input the assertion does not depend on, and literals only for the ones it does. The literals then show the reader what matters, and each run checks that nothing else does.
 
 ```ts

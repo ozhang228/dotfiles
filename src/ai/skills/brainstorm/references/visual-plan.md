@@ -47,7 +47,9 @@ diagram only when Oscar asks for one or a behavior cannot be understood without 
   shipping cost, is free from $50".
 - Describe what the user sees or receives, in plain words. No function names, file
   paths, or library names.
-- Put real values in `Given` and `Then`, taken from real data when it exists.
+- Put concrete values in `Given` and `Then`, but make them simple and general. Do not
+  copy real records, people, dates, or counts from the current situation. The behavior
+  should read the same for any user on any day.
 - Keep each detail to one sentence. Choose entries using `references/testing.md`.
 
 ## Layout

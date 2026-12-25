@@ -531,7 +531,7 @@ invariants, and manual checks.
 </div>
 ```
 
-Use real values in Given and Then. Groups start open and leaves start closed. Put
+Use concrete but general values in Given and Then. Groups start open and leaves start closed. Put
 top-level groups in separate `.cols` columns of similar height so the page grows
 sideways before it grows down.
 

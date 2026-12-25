@@ -45,6 +45,7 @@ Optimize for low working memory: every reply should be actionable at a glance, w
 
 ## Durable Knowledge
 
+- Keep examples and tests general. Express the behavior or rule, not the situation that prompted it: no copied records, names, dates, counts, or one-off incidents from the current task. In shared guidance, use a familiar scenario such as a shopping cart. Check: would it still make sense to someone who never saw this task?
 - Before documenting a finding, ask: would this help with a different future task without needing this task's history? If not, leave it out. A completed task does not require a knowledge entry.
 - Keep verified, reusable facts: current terminology, ownership, supported interfaces, domain constraints, and recurring pitfalls. Keep the scope explicit; a local observation does not establish a general or production fact.
 - Keep task progress, incident chronology, sample counts, commit and branch details, and one-off validation results in the task response or an explicitly requested investigation artifact. Do not copy them into shared knowledge or create another artifact by default.

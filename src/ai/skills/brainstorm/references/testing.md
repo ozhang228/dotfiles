@@ -40,6 +40,7 @@ name: <short behavior label>
 
 ## Rules
 
+- Write each behavior as a general rule, not a record of the current situation. See "Test the general behavior" in `rules/testing.md`.
 - `given` lists only the values that decide the outcome. The written test uses random values for everything else, as described in `rules/testing.md`.
 - Work that runs once, such as cleaning up old data, gets a `manual check`, not a lasting test. If the result must stay true, record that as an `invariant` and name what enforces it.
 - One entry per behavior. If `why` reads "covers X and also Y", split it.
