@@ -38,16 +38,18 @@ it("ships free from $50", () => {
 });
 ```
 
+- Before finishing, reread every default in the render helpers and builders you wrote. A fixed default the assertion does not depend on, such as `title = "Orders"`, should be random.
 - Put the random values in builder defaults, so a test passes only what matters. A test that passes by luck with a fixed default will then fail.
 - Keep random values valid and realistic: any name, but not an empty one if the type forbids it. If a value could change the result, it is not irrelevant, so set it in the test. Boundaries and special cases get their own named tests with literals.
 - When a rule covers a whole range, also draw the relevant input from that range if the expected result stays a known literal, such as any total from 50 up costing 0 to ship. Never compute the expected value with the logic under test.
-- Make failures repeatable: draw from one seeded generator, use a new seed each run, and print the seed on failure. Use the repository's existing property-testing or fake-data library, or a small seeded helper when it has none.
-- Treat a failure that appears on only some seeds as a real finding. Work out which value mattered, then fix the code or pin that value. Do not rerun until it passes.
+- Keep the generators simple. The language's ordinary random function is enough, so do not build a seeded one. Use the repository's fake-data library if it has one; otherwise share small helpers for primitives only, such as `randomInt` and `randomWord`, and add them if they are missing.
+- Build random domain objects where they are used: a `randomCart()` belongs in the test file or beside its render helper, not in the shared primitives.
+- Treat a test that fails only sometimes as a real finding. Work out which value mattered, then fix the code or set that value in the test. Do not rerun until it passes.
 - Use fixed values where output is compared as a whole, such as snapshots and screenshots.
 
 Make each test's dependencies explicit at the call site. Create the subject, fakes, and test data by calling plain helper functions in the test body (`make_client()`, `renderButton(...)`), not by having the test framework inject them by parameter name or set them up in hidden hooks. Shared hooks and setup files are only for environment resets no assertion depends on, such as unmounting, restoring timers, or clearing registered mock handlers.
 
-A setup helper returns the one thing it is named for, exactly as that thing's own factory built it. Do not wrap or spread it to bolt on recorders, fakes, or extra methods. Whatever belongs to the subject goes in its factory; whatever does not is created in the test body, passed in, and asserted on directly.
+A setup helper returns the one thing it is named for, exactly as that thing's own factory built it. Do not wrap or spread it to bolt on recorders, fakes, or extra methods. Whatever belongs to the subject goes in its factory; whatever does not is created in the test body, passed in, and asserted on directly. A factory composing smaller ones is the intended use, not this smell: a checkout page object may build itself from the cart and address page objects.
 
 ```ts
 // Avoid: the checkout did not come with getOrders
