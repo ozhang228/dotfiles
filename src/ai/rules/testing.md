@@ -47,6 +47,21 @@ it("ships free from $50", () => {
 
 Make each test's dependencies explicit at the call site. Create the subject, fakes, and test data by calling plain helper functions in the test body (`make_client()`, `renderButton(...)`), not by having the test framework inject them by parameter name or set them up in hidden hooks. Shared hooks and setup files are only for environment resets no assertion depends on, such as unmounting, restoring timers, or clearing registered mock handlers.
 
+A setup helper returns the one thing it is named for, exactly as that thing's own factory built it. Do not wrap or spread it to bolt on recorders, fakes, or extra methods. Whatever belongs to the subject goes in its factory; whatever does not is created in the test body, passed in, and asserted on directly.
+
+```ts
+// Avoid: the checkout did not come with getOrders
+return { ...createCheckout(cart), getOrders: () => orders };
+
+// Prefer
+const placeOrder = vi.fn();
+const checkout = renderCheckout({ placeOrder });
+await checkout.submit();
+expect(placeOrder).toHaveBeenCalledWith({ total: 50 });
+```
+
+Name test-helper methods that read something `getXyz`, in the language's own casing, and return the value itself rather than whether it exists: `getErrorMessage()` returning `"Card declined"`, not `hasError()` returning `true`. The assertion then also catches the wrong value being shown. Return the language's absent value when there is nothing to read, and keep `isXyz` for states that are only ever yes or no, such as `isOpen()`.
+
 Prefer realistic user interactions and their observable consequences. For UI behavior, use the testing library's user interaction helpers and assert the visible or behavioral side effect, rather than dispatching a synthetic event and inspecting an implementation detail such as `defaultPrevented`. Dispatch events directly only when the event itself is the public behavior and no user-visible consequence can express the contract.
 
 Test the behavior a user experiences directly. Prefer accessible names, visible content, resulting actions, and rendered layout or styles over class names, DOM structure, component internals, or implementation markers. For visual-only behavior, use browser assertions when that infrastructure is warranted; otherwise leave it untested rather than infer it from markup. Keep unavoidable selectors inside the page object, and make them describe the user-facing element as closely as possible.
