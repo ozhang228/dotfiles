@@ -8,7 +8,7 @@ skip_if: Working in Python, C++, or any non-TypeScript/JavaScript language
 - Prefer `type` over `interface`.
 - No anonymous functions at module level.
 - Avoid IIFEs. Prefer a named function or direct initialization so the control flow is explicit.
-- Functions with more than two parameters of a shared type must take a single options object instead.
+- Functions with two or more parameters of the same type must take a single options object instead, so a call cannot swap them silently: `randomInt({ inclusiveMin: 1, inclusiveMax: 6 })`, not `randomInt(1, 6)`.
 - No default exports.
 - Prefer pure, framework-agnostic functions over hooks.
 - Destructure props in React component signatures.

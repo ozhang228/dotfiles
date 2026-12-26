@@ -108,6 +108,7 @@ Before writing new code, walk this and stop at the first rung that holds:
 
 - A name should say what a thing *is* or *does*, not how it's currently implemented or where it came from. 
 - If a name undersells fallible behavior (e.g. `query`, `get`, `fetch` for something that can raise or return an error), prefer a name that signals it
+- Put facts a caller would otherwise have to look up, such as units or whether a bound is included, in the name instead of a comment: `timeoutMs`, `inclusiveMax`.
 - When picking between two reasonable names, prefer the one a new reader could guess the behavior of without opening the file.
 - Apply the same to files and folders: name them after the concept they hold rather than a generic role, and let the surrounding path supply the rest of the context.
 

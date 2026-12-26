@@ -42,7 +42,7 @@ it("ships free from $50", () => {
 - Put the random values in builder defaults, so a test passes only what matters. A test that passes by luck with a fixed default will then fail.
 - Keep random values valid and realistic: any name, but not an empty one if the type forbids it. If a value could change the result, it is not irrelevant, so set it in the test. Boundaries and special cases get their own named tests with literals.
 - When a rule covers a whole range, also draw the relevant input from that range if the expected result stays a known literal, such as any total from 50 up costing 0 to ship. Never compute the expected value with the logic under test.
-- Keep the generators simple. The language's ordinary random function is enough, so do not build a seeded one. Use the repository's fake-data library if it has one; otherwise share small helpers for primitives only, such as `randomInt` and `randomWord`, and add them if they are missing.
+- Keep the generators simple. The language's ordinary random function is enough, so do not build a seeded one. Use the repository's fake-data library if it has one; otherwise share small helpers for primitives only, such as `randomInt` and `randomString`, and add them if they are missing.
 - Build random domain objects where they are used: a `randomCart()` belongs in the test file or beside its render helper, not in the shared primitives.
 - Treat a test that fails only sometimes as a real finding. Work out which value mattered, then fix the code or set that value in the test. Do not rerun until it passes.
 - Use fixed values where output is compared as a whole, such as snapshots and screenshots.
