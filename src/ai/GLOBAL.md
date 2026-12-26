@@ -159,6 +159,16 @@ git stash pop                                              # restore the rest of
 
 If this surfaces a break in a "later PR" file, the fix (usually a rename or a narrowing `match`) belongs in the *earlier* PR, since that PR must leave the tree green standalone — don't defer it just because the plan said that file belongs later.
 
+## Test-Driven Development
+
+Use red-green TDD for every change to behavior: new code, changed code, and bug fixes, however small and whoever writes the implementation.
+
+1. **Red:** write the test first and run it. Confirm that it fails on its assertion because the behavior is missing. An import, type, or setup error does not count, so add a stub if the test needs one.
+2. **Green:** write the least code that passes, then run the test again.
+3. **Refactor:** clean up while the tests stay green.
+
+Work one behavior at a time, and report the red result as well as the green one. When Oscar asks only for tests, stop at red. Skip this for work with no testable behavior, such as styling, documentation, configuration, and renames, and for throwaway experiments. If code was written first, say so, then break the behavior briefly to prove that its test can fail.
+
 ## Verification Habits
 
 ### Claims that a fix works
