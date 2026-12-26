@@ -18,6 +18,7 @@ Format and rules for the implementation plan produced at the end of brainstormin
 
 ## Key quality rules
 
+- Start with the work itself. Leave out planning steps such as "settle open questions" and lists of what was already settled; state each decision once, in the section that uses it
 - Every automated test in the tree belongs to exactly one task
 - Each task produces working, testable software on its own
 - If the spec covers multiple independent subsystems, split into separate plans

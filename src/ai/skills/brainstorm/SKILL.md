@@ -15,6 +15,8 @@ description: 'Use before creative implementation with real design space: feature
 
 Follow the Communication rules in the global instructions; this skill does not relax them. `tmp/plan.html` holds the behaviors, `tmp/PLAN.md` holds the implementation detail, and chat stays short.
 
+- Start with the substance: the context for the first question, then the question. Do not announce the process, outline upcoming phases, or list "settle open questions" as a step; resolving questions is what brainstorming is.
+- Do not recap what is already settled. Mention an earlier decision only when the current question depends on it.
 - A grilling turn is at most 3 lines of context, then one question.
 - Approaches are 2–4 ranked options, one line of trade-off each, recommendation first when Oscar asks for one.
 - After writing the plan: served URL and the next action. The page already lists the behaviors, so do not repeat them.

@@ -209,6 +209,8 @@ hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "E", hl.dsp.exit())
 hl.bind(mainMod .. " + " .. "E", hl.dsp.exec_cmd(fileManager))
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(menu))
+-- F13 by keycode: the default XKB layout reports it as XF86Tools
+hl.bind("code:191", hl.dsp.exec_cmd("claude-desktop"))
 hl.bind(mainMod .. " + " .. "T", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + " .. "h", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + " .. "l", hl.dsp.focus({ direction = "right" }))

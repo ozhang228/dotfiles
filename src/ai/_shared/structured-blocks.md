@@ -404,8 +404,8 @@ something to flag, `bad` (red) for a real cost/risk, no class for neutral.
 
 ## Block: callout (`callout`)
 
-A flagged box for a non-negotiable constraint, an unresolved risk, or an
-explicit "no open questions" statement. Not a container for ordinary prose —
+A flagged box for a non-negotiable constraint or an unresolved risk. Not a
+container for ordinary prose —
 if it's not worth the reader's extra attention, it doesn't belong in a callout.
 
 ```css
