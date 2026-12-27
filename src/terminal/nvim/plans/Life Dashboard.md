@@ -1,6 +1,5 @@
 # Life Dashboard
 
-- [ ] Set up the life dashboard app skeleton
 - [ ] Publish notes and operations content as a private static site
   - [ ] Set up Quartz with my notes and other operations content {#quartz}
   - [ ] Serve the static site through Tailscale {depends: quartz}

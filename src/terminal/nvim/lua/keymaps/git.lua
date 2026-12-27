@@ -70,6 +70,14 @@ local function open_blame_pr()
   end)
 end
 
+local function show_blame_then_open_pr()
+  if require("gitsigns.popup").is_open("blame") then
+    open_blame_pr()
+  else
+    require("gitsigns").blame_line({ full = true })
+  end
+end
+
 return {
   {
     mode = "n",
@@ -81,8 +89,8 @@ return {
     },
     {
       "<leader>gb",
-      open_blame_pr,
-      desc = "Open Blame PR",
+      show_blame_then_open_pr,
+      desc = "Blame line (again: open PR)",
     },
     {
       "<leader>gh",

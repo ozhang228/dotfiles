@@ -25,6 +25,7 @@ return {
           "markdown",
           "markdown_inline",
           "query",
+          "sql",
           "regex",
           "toml",
         })
