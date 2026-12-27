@@ -302,6 +302,12 @@ hl.window_rule({
 	suppress_event = "maximize",
 })
 
+hl.window_rule({
+	name = "overwatch-fullscreen",
+	match = { class = "steam_app_2357570" },
+	fullscreen = true,
+})
+
 -- Autostart
 hl.on("hyprland.start", function()
 	hl.exec_cmd([[hyprctl dispatch "hl.dsp.focus({ workspace = 1 })"]])

@@ -62,7 +62,7 @@ await checkout.submit();
 expect(placeOrder).toHaveBeenCalledWith({ total: 50 });
 ```
 
-Name test-helper methods that read something `getXyz`, in the language's own casing, and return the value itself rather than whether it exists: `getErrorMessage()` returning `"Card declined"`, not `hasError()` returning `true`. The assertion then also catches the wrong value being shown. Return the language's absent value when there is nothing to read, and keep `isXyz` for states that are only ever yes or no, such as `isOpen()`.
+Name test-helper methods that read something `getXyz`, in the language's own casing, and return the value itself rather than whether it exists: `getErrorMessage()` returning `"Card declined"`, not `hasError()` returning `true`. The assertion then also catches the wrong value being shown. Return the language's absent value when there is nothing to read, and keep `isXyz` for the state of something, such as `isOpen()`, never for whether it exists: assert that `getErrorMessage()` is absent rather than adding `isErrorVisible()`. Helpers only read and interact; the test decides what is correct.
 
 Prefer realistic user interactions and their observable consequences. For UI behavior, use the testing library's user interaction helpers and assert the visible or behavioral side effect, rather than dispatching a synthetic event and inspecting an implementation detail such as `defaultPrevented`. Dispatch events directly only when the event itself is the public behavior and no user-visible consequence can express the contract.
 
