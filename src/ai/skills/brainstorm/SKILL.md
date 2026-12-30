@@ -22,6 +22,17 @@ Follow the Communication rules in the global instructions; this skill does not r
 - After writing the plan: served URL and the next action. The page already lists the behaviors, so do not repeat them.
 - Give the context below in chat, only as much as the current question needs. Do not put it in the plan page.
 
+## Tests before code
+
+Do not create or edit any test or source file until Oscar has approved the test list in chat. "Let's start" means start on the test list, not the code.
+
+1. Propose the tests for one component or behavior group, as plain sentences with given / when / then.
+2. Go through them with Oscar: what is missing, wrong, or not worth testing.
+3. After approval, write those tests, show them failing, and stop for the go-ahead before implementing.
+4. Implement, show them passing, then move to the next group.
+
+Small work may skip the plan page, never this section.
+
 ## Explain the context before designing
 
 - Assume Oscar has no prior knowledge of this repository, domain, or earlier discussion. Define the concepts and vocabulary needed for this decision without turning the explanation into a general tutorial.
@@ -56,7 +67,7 @@ Follow these phases in order:
 ### Model routing
 
 - Keep discovery, grilling, design, behavior contracts, plan authoring, and plan review in the primary thread on the user's selected model and reasoning effort. Do not delegate planning to a cheaper model.
-- After design approval, delegate nontrivial implementation to one implementation-focused subagent on the host's faster implementation-tier model (inherit the primary model when the host offers no cheaper tier) with high reasoning effort. Give it the approved plan page, `tmp/PLAN.md`, and instruction to edit the working tree and run the relevant tests.
+- After design approval, delegate nontrivial implementation to one implementation-focused subagent on the host's faster implementation-tier model (inherit the primary model when the host offers no cheaper tier) with high reasoning effort. Give it the approved plan page, `tmp/PLAN.md`, and instruction to edit the working tree and run the relevant tests. Delegate one approved group at a time, after Oscar has seen its tests fail.
 - Keep a clearly mechanical edit in the primary thread when spawning an agent would cost more than the work. If delegation is unavailable or subagents cannot write, implement in the primary thread; use read-only subagents only for focused review or verification.
 - The primary thread owns acceptance: inspect the worker's complete diff, verify it implemented the approved design, run the test suite and static checks, and send defects back to the same worker when practical. Do not accept a worker's summary as verification.
 
@@ -68,7 +79,7 @@ Follow these phases in order:
   - **Ask without proposing an answer.** Let the user reason through it first — this is a two-way discussion, not the user rubber-stamping a recommendation: it tests their own understanding of the design, and their answer (including the reasoning behind it, and any constraints or context you didn't have) is what should actually shape the decision. Only give your own recommendation if the user asks for one or says they're unsure; even then, give it as a reaction to what they've said so far, not a default opener.
   - Ask one question at a time, and wait for the answer before the next.
   - Default to prose questions instead of requesting user input. 
-  - Collapse scope the moment grilling reveals the work is small. Don't run the whole workflow for a trivial change
+  - Collapse scope the moment grilling reveals the work is small. Don't run the whole workflow for a trivial change, but always keep Tests before code
 - Present suggested approach - talk about tradeoffs and if there are any other possible approaches that have different tradeoffs. If correctness depends on a tradeoff phrased as present-tense fact ("X is true in practice"), verify it or flag it as `todo` in the assumption-list — never accept it silently. 
 - When explaining a function in a design, lead with a concise signature showing named inputs and output, followed by one sentence describing its purpose or side effects. Use the real interface and types where known; do not invent a signature for behavior that has not been designed yet.
 - Make the mechanism concrete before presenting files. Name the durable unit of work, success, failure/retry, and ordering. For stateful, concurrent, or partial-failure designs, walk through the smallest example that distinguishes the proposed behavior from the current behavior.
@@ -79,6 +90,6 @@ Follow these phases in order:
 - Oscar reviews the plan page - report the served URL and wait for approval before proceeding.
 - Transition to implementation with `tmp/PLAN.md` - follow `references/writing-plans.md`. This file is for the agent and holds the implementation detail that the plan page leaves out.
   - start from the approved test tree and write those tests with the same nesting and names
-  - Save it to `cwd/tmp/PLAN.md`. Once Oscar has approved the plan page, it needs no second approval; proceed straight into execution.
-  - When executing a task: follow TDD (test red → implement → test green → make fmt/check/test passing). **Don't stop in the middle of a task** — run the full TDD cycle straight through without pausing to ask if you should continue.
+  - Save it to `cwd/tmp/PLAN.md`. Once Oscar has approved the plan page, this file needs no second approval; execute it one group at a time, following Tests before code.
+  - When executing a task: follow TDD (test red → Oscar's go-ahead → implement → test green → make fmt/check/test passing).
   - Bring down the local plan server the moment execution starts.
