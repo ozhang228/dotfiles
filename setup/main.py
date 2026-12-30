@@ -38,6 +38,18 @@ def keep_sudo_alive() -> None:
     threading.Thread(target=refresh, daemon=True).start()
 
 
+def print_package_report(failures: list[tuple[str, str]]) -> None:
+    if not failures:
+        console.print("\n[green]All packages installed[/green]")
+        return
+
+    console.print("\n[bold red]Failed:[/bold red]")
+    for package_id, error in failures:
+        console.print(f"\n[red]✗ {package_id}[/red]")
+        console.print(error, markup=False, highlight=False)
+    console.print(f"\n[red]{len(failures)} failed[/red]")
+
+
 def run_packages(distro: Distro, file: Path | None) -> None:
     packages = load_packages([file or ROOT_DIR / "packages.json"])
     failures: list[tuple[str, str]] = []
@@ -58,16 +70,10 @@ def run_packages(distro: Distro, file: Path | None) -> None:
             case Ok(_):
                 console.print(f"  [green]✓[/green] {package_id}")
             case Err(error):
-                console.print(f"  [red]✗[/red] {package_id}\n{error}")
+                console.print(f"  [red]✗[/red] {package_id}")
                 failures.append((package_id, error))
 
-    if failures:
-        console.print("\n[bold red]Failed:[/bold red]")
-        for package_id, _ in failures:
-            console.print(f"  {package_id}")
-        console.print(f"\n[red]{len(failures)} failed[/red]")
-    else:
-        console.print("\n[green]All packages installed[/green]")
+    print_package_report(failures)
 
 
 def run_check(
