@@ -146,6 +146,12 @@
       "manjaro": "sudo pacman -S --needed --noconfirm hypridle"
     }
   },
+  "hyprlock": {
+    "check": "command -v hyprlock",
+    "install": {
+      "manjaro": "sudo pacman -S --needed --noconfirm hyprlock"
+    }
+  },
   "wayle": {
     "check": "command -v wayle",
     "install": {
