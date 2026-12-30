@@ -28,6 +28,7 @@ Follow the Communication rules in the global instructions; this skill does not r
 - Explain what exists today, who uses it, and the smallest concrete scenario that exposes the problem or unmet need. State why it matters before discussing a fix or asking a design question; do not ask Oscar to reconstruct context you can establish from the code.
 - Distinguish existing behavior and interfaces from proposed additions. Trace an example through inputs, important functions, dependencies, and outputs so the proposed change has a clear place in the system.
 - Draw a self-contained HTML diagram only when a question is hard to follow without one. Follow the shared rendering guidance in `references/structured-blocks.md`.
+- For a question about how a UI should look or behave, build a clickable HTML mockup before asking it. Show 2–3 layouts on one page with a switcher, use the app's real theme colors and made-up data, and serve it from `tmp/`. This is separate from `plan.html`, which still holds only decided behavior.
 
 ## Challenge the premise first
 
