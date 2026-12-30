@@ -94,6 +94,13 @@ Before writing new code, walk this and stop at the first rung that holds:
 - Readability is a floor. A denser one-liner that's harder to read is not simpler. Don't trade clarity for line count.
 - Never simplify away what was explicitly requested, input validation at trust boundaries, error handling that prevents data loss, or security. Oscar insists on the full version → build it, no re-arguing.
 
+### Version what is hard to change
+
+Give anything that outlives a deploy or is held outside the codebase an explicit version from its first release, starting at `v1`: page URLs with saved state, API paths, stored file formats, and message schemas. Bookmarks, clients, and saved data keep using the old shape after the code moves on.
+
+- Change a version in place only while every existing link or record still means the same thing, such as adding an optional field. Otherwise add the next version.
+- Do not build migration code until a second version exists.
+
 ### Avoid
 
 - Prefer self-explanatory code over comments and docstrings. Add them for a non-obvious contract, external constraint, or upstream workaround that clearer code cannot express.
