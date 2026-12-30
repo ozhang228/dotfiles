@@ -6,6 +6,8 @@ fish_add_path "$HOME/go/bin"
 set -e NO_COLOR
 
 set -gx EDITOR "nvim"
+# A parent shell (or the login session) may have exported a different one
+set -gx SHELL (status fish-path)
 
 # C/C++ compiler and vcpkg
 set -gx CC "clang"

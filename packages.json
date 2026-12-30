@@ -20,7 +20,8 @@
     }
   },
   "node_js": {
-    "check": "bash -c '. ~/.nvm/nvm.sh && command -v node'",
+    "comment": "Checks nvm's default rather than any node on PATH, so a system node cannot hide it. The fish config needs that default to start fast.",
+    "check": "bash -c '. ~/.nvm/nvm.sh --no-use && nvm version default | grep -q ^v'",
     "install": {
       "manjaro": "bash -c '. ~/.nvm/nvm.sh && nvm install --lts'",
       "ubuntu": "bash -c '. ~/.nvm/nvm.sh && nvm install --lts'",
@@ -474,8 +475,8 @@
     }
   },
   "nvidia_driver": {
-    "comment": "Hardware-specific: desktop with a GTX 1080 (Pascal). mhwd picks the Nvidia driver that still supports Pascal (580xx). Without it nouveau leaves the GPU at its lowest clocks. Reboot after installing.",
-    "check": "lsmod | grep -q '^nvidia '",
+    "comment": "Hardware-specific: desktop with a GTX 1080 (Pascal). mhwd picks the Nvidia driver that still supports Pascal (580xx). Without it nouveau leaves the GPU at its lowest clocks. Skipped on machines without an Nvidia GPU. Reboot after installing.",
+    "check": "! lspci | grep -qi nvidia || lsmod | grep -q '^nvidia '",
     "install": {
       "manjaro": "sudo mhwd -a pci nonfree 0300"
     }
@@ -491,7 +492,7 @@
     "comment": "ControllerMode = bredr (classic Bluetooth only) makes AirPods pair and connect reliably; dual mode tends to fail with them.",
     "check": "command -v bluetoothctl && grep -q '^ControllerMode = bredr' /etc/bluetooth/main.conf && systemctl is-enabled --quiet bluetooth",
     "install": {
-      "manjaro": "sudo pacman -S --needed --noconfirm bluez-utils && sudo sed -i 's/^#\\?ControllerMode = .*/ControllerMode = bredr/' /etc/bluetooth/main.conf && sudo systemctl enable --now bluetooth && sudo systemctl restart bluetooth"
+      "manjaro": "sudo pacman -S --needed --noconfirm bluez-utils && sudo sed -i 's/^#\\? *ControllerMode = .*/ControllerMode = bredr/' /etc/bluetooth/main.conf && sudo systemctl enable --now bluetooth && sudo systemctl restart bluetooth"
     }
   },
   "bluetooth_firmware": {
