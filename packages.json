@@ -1,4 +1,10 @@
 {
+  "system_upgrade": {
+    "comment": "No check, so it runs every time: installing from a stale package database fails with mirror 404s, and Arch does not support partial upgrades.",
+    "install": {
+      "manjaro": "sudo pacman -Syu --noconfirm"
+    }
+  },
   "yay": {
     "check": "command -v yay",
     "install": {
