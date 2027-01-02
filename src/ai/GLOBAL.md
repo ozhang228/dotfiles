@@ -75,6 +75,7 @@ Optimize for low working memory: every reply should be actionable at a glance, w
 
 ### Dependencies
 
+- Ask Oscar before installing or adding any package, including one that is already present as a dependency of another package. Say what it is, why it is needed, and what the alternative is, then wait for approval.
 - Hard-pin every direct dependency to an exact version in the manifest (`package.json`, `pyproject.toml`, `Cargo.toml`, …) if possible
 
 ### Simplicity ladder
