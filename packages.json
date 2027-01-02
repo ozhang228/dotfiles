@@ -494,6 +494,13 @@
       "manjaro": "sudo pacman -S --needed --noconfirm steam gamemode lib32-gamemode mangohud"
     }
   },
+  "timezone_from_ip": {
+    "comment": "Sets the timezone from the public IP whenever the network comes up. On a VPN it follows the VPN server.",
+    "check": "cmp -s ~/dotfiles/src/linux/manjaro/timezone/set-timezone-from-ip /etc/NetworkManager/dispatcher.d/90-set-timezone-from-ip",
+    "install": {
+      "manjaro": "sudo install -Dm755 ~/dotfiles/src/linux/manjaro/timezone/set-timezone-from-ip /etc/NetworkManager/dispatcher.d/90-set-timezone-from-ip && sudo systemctl enable --now NetworkManager-dispatcher"
+    }
+  },
   "bluetooth": {
     "comment": "ControllerMode = bredr (classic Bluetooth only) makes AirPods pair and connect reliably; dual mode tends to fail with them.",
     "check": "command -v bluetoothctl && grep -q '^ControllerMode = bredr' /etc/bluetooth/main.conf && systemctl is-enabled --quiet bluetooth",
